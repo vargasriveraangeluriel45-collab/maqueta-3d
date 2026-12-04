@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maqueta Arquitectónica — Explorador 3D</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: #141414;
+      color: #f0f0f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      text-align: center;
+      border-bottom: 1px solid #262626;
+      background: #141414;
+      z-index: 10;
+    }
+    header .titulo {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    header .ayuda {
+      font-size: 0.7rem;
+      color: #999;
+    }
+    model-viewer {
+      width: 100%;
+      flex: 1;
+      background-color: #1c1c1c;
+      touch-action: none;
+      --poster-color: transparent;
+    }
+    .controles {
+      position: fixed;
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      width: calc(100% - 2rem);
+      max-width: 420px;
+      background: rgba(20, 20, 20, 0.92);
+      padding: 0.55rem;
+      border-radius: 12px;
+      border: 1px solid #333;
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+    button {
+      background: transparent;
+      color: #ddd;
+      border: 1px solid #3d3d3d;
+      padding: 0.65rem 0.5rem;
+      cursor: pointer;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    button:hover, button.activo {
+      background: #f0f0f0;
+      color: #111;
+      border-color: #f0f0f0;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.9rem 2rem;
+        text-align: left;
+      }
+      .controles {
+        grid-template-columns: repeat(4, auto);
+        width: max-content;
+        max-width: none;
+        padding: 0.5rem;
+        border-radius: 8px;
+      }
+      button {
+        padding: 0.5rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="titulo">MAQUETA ARQUITECTÓNICA — 3D</span>
+    <span class="ayuda">1 dedo / clic: órbita libre · Pellizca / rueda: zoom · 2 dedos / clic der.: mover</span>
+  </header>
+
+  <model-viewer
+    id="visor"
+    src="maqueta.glb"
+    camera-controls
+    touch-action="none"
+    shadow-intensity="1"
+    exposure="0.45"
+    camera-orbit="45deg 65deg auto"
+    min-camera-orbit="-Infinity 0deg 1%"
+    max-camera-orbit="Infinity 180deg 300%"
+    min-field-of-view="10deg"
+    max-field-of-view="45deg"
+    interpolation-decay="100">
+  </model-viewer>
+
+  <div class="controles">
+    <button class="activo" onclick="moverCamara(this, '45deg 65deg auto')">Vista General</button>
+    <button onclick="moverCamara(this, '0deg 0deg auto')">Planta Superior</button>
+    <button onclick="moverCamara(this, '90deg 80deg auto')">Fachada Lateral</button>
+    <button onclick="moverCamara(this, '-135deg 70deg auto')">Vista Posterior</button>
+  </div>
+
+  <script>
+    const visor = document.getElementById('visor');
+
+    function moverCamara(boton, orbita) {
+      document.querySelectorAll('.controles button').forEach(b => b.classList.remove('activo'));
+      boton.classList.add('activo');
+      visor.cameraTarget = 'auto auto auto';
+      visor.cameraOrbit = orbita;
+      visor.fieldOfView = '30deg';
+    }
+
+    function enfocarPunto(clientX, clientY) {
+      const impacto = visor.positionAndNormalFromPoint(clientX, clientY);
+      if (!impacto) return;
+      const { x, y, z } = impacto.position;
+      visor.cameraTarget = `${x}m ${y}m ${z}m`;
+      const orbitaActual = visor.getCameraOrbit();
+      const dims = visor.getDimensions();
+      const distanciaDetalle = Math.max(dims.x, dims.y, dims.z) * 0.14;
+      visor.cameraOrbit = `${orbitaActual.theta}rad ${orbitaActual.phi}rad ${distanciaDetalle}m`;
+    }
+
+    visor.addEventListener('dblclick', (e) => enfocarPunto(e.clientX, e.clientY));
+
+    let ultimoToque = 0;
+    visor.addEventListener('touchend', (e) => {
+      if (e.touches.length > 0) return;
+      const ahora = Date.now();
+      if (ahora - ultimoToque < 300 && e.changedTouches.length === 1) {
+        const toque = e.changedTouches[0];
+        enfocarPunto(toque.clientX, toque.clientY);
+      }
+      ultimoToque = ahora;
+    });
+
+    visor.addEventListener('load', () => {
+      const simboloEscena = Object.getOwnPropertySymbols(visor).find(s => s.description === 'scene');
+      const escena = visor[simboloEscena];
+      if (!escena) return;
+
+      const dims = visor.getDimensions();
+      const maxDim = Math.max(dims.x, dims.y, dims.z) || 10;
+      const distanciaSol = maxDim * 2;
+      const alcance = maxDim * 1.2;
+
+      escena.traverse((obj) => {
+        if (obj.isMesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+        }
+      });
+
+      const LuzDireccional = escena.shadowLight ? escena.shadowLight.constructor : null;
+      if (LuzDireccional) {
+        const solPropio = new LuzDireccional(0xffffff, 2.8);
+        solPropio.castShadow = true;
+        solPropio.shadow.mapSize.set(2048, 2048);
+        solPropio.shadow.bias = -0.0005;
+        solPropio.shadow.normalBias = maxDim * 0.003;
+        solPropio.shadow.camera.left = -alcance;
+        solPropio.shadow.camera.right = alcance;
+        solPropio.shadow.camera.top = alcance;
+        solPropio.shadow.camera.bottom = -alcance;
+        solPropio.shadow.camera.near = 0.01;
+        solPropio.shadow.camera.far = distanciaSol * 3;
+        solPropio.shadow.camera.updateProjectionMatrix();
+
+        const azimut = (360 * Math.PI) / 180;
+        const elevacion = (85 * Math.PI) / 180;
+        const rHorizontal = Math.cos(elevacion) * distanciaSol;
+
+        solPropio.position.set(
+          Math.cos(azimut) * rHorizontal,
+          Math.sin(elevacion) * distanciaSol,
+          Math.sin(azimut) * rHorizontal
+        );
+        solPropio.target.position.set(0, 0, 0);
+        solPropio.target.updateMatrixWorld();
+
+        escena.add(solPropio);
+        escena.add(solPropio.target);
+      }
+    });
+  </script>
+
+</body>
+</html>
