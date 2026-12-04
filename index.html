@@ -2,220 +2,806 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Maqueta Arquitectónica — Explorador 3D</title>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-    body {
-      background: #141414;
-      color: #f0f0f0;
-      font-family: system-ui, -apple-system, sans-serif;
-      height: 100vh;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    header {
-      padding: 0.75rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      text-align: center;
-      border-bottom: 1px solid #262626;
-      background: #141414;
-      z-index: 10;
-    }
-    header .titulo {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-    }
-    header .ayuda {
-      font-size: 0.7rem;
-      color: #999;
-    }
-    model-viewer {
-      width: 100%;
-      flex: 1;
-      background-color: #1c1c1c;
-      touch-action: none;
-      --poster-color: transparent;
-    }
-    .controles {
-      position: fixed;
-      bottom: calc(1rem + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.45rem;
-      width: calc(100% - 2rem);
-      max-width: 420px;
-      background: rgba(20, 20, 20, 0.92);
-      padding: 0.55rem;
-      border-radius: 12px;
-      border: 1px solid #333;
-      backdrop-filter: blur(10px);
-      z-index: 10;
-    }
-    button {
-      background: transparent;
-      color: #ddd;
-      border: 1px solid #3d3d3d;
-      padding: 0.65rem 0.5rem;
-      cursor: pointer;
-      font-size: 0.78rem;
-      border-radius: 8px;
-      transition: 0.2s;
-      white-space: nowrap;
-    }
-    button:hover, button.activo {
-      background: #f0f0f0;
-      color: #111;
-      border-color: #f0f0f0;
-      font-weight: 600;
-    }
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Proyecto Arquitectónico — Taller Carlos Leduc Montaño · UNAM</title>
+  <meta name="description" content="Portafolio arquitectónico editorial y explorador espacial 3D interactivo. Facultad de Arquitectura, UNAM — Taller Carlos Leduc Montaño.">
 
-    @media (min-width: 640px) {
-      header {
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 0.9rem 2rem;
-        text-align: left;
-      }
-      .controles {
-        grid-template-columns: repeat(4, auto);
-        width: max-content;
-        max-width: none;
-        padding: 0.5rem;
-        border-radius: 8px;
-      }
-      button {
-        padding: 0.5rem 0.9rem;
-      }
-    }
-  </style>
+  <!-- Google Fonts: Space Grotesk (títulos), Inter (lectura), JetBrains Mono (fichas y cotas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Librerías por CDN: @google/model-viewer (v3.5.0), GSAP 3 + ScrollTrigger, Lenis -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <!-- Lógica principal de la aplicación -->
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
-  <header>
-    <span class="titulo">MAQUETA ARQUITECTÓNICA — 3D</span>
-    <span class="ayuda">1 dedo / clic: órbita libre · Pellizca / rueda: zoom · 2 dedos / clic der.: mover</span>
+  <!-- ========================================================================
+       BARRA DE NAVEGACIÓN SUPERIOR FIJA
+       ======================================================================== -->
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <!-- REEMPLAZA AQUÍ EL TÍTULO DEL PROYECTO EN LA BARRA SUPERIOR -->
+        <span class="brand-title">PABELLÓN DE ESTAR Y CONTEMPLACIÓN</span>
+        <span class="brand-sub">FA · UNAM — TALLER CARLOS LEDUC MONTAÑO</span>
+      </div>
+    </div>
+
+    <nav class="view-switcher" role="tablist" aria-label="Vistas del portafolio">
+      <button
+        type="button"
+        class="view-tab is-active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="view-final"
+        data-view-target="view-final">
+        <span class="tab-long">[ 01. PROYECTO FINAL ]</span>
+        <span class="tab-short">[ 01. FINAL ]</span>
+      </button>
+      <button
+        type="button"
+        class="view-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="view-proceso"
+        data-view-target="view-proceso">
+        <span class="tab-long">[ 02. BITÁCORA DE PROCESO ]</span>
+        <span class="tab-short">[ 02. BITÁCORA ]</span>
+      </button>
+    </nav>
   </header>
 
-  <model-viewer
-    id="visor"
-    src="maqueta.glb"
-    camera-controls
-    touch-action="none"
-    shadow-intensity="1"
-    exposure="0.45"
-    camera-orbit="45deg 65deg auto"
-    min-camera-orbit="-Infinity 0deg 1%"
-    max-camera-orbit="Infinity 180deg 300%"
-    min-field-of-view="10deg"
-    max-field-of-view="45deg"
-    interpolation-decay="100">
-  </model-viewer>
+  <!-- ========================================================================
+       VISTA 01 · PROYECTO FINAL
+       ======================================================================== -->
+  <main id="view-final" class="app-view is-active" aria-hidden="false">
 
-  <div class="controles">
-    <button class="activo" onclick="moverCamara(this, '45deg 65deg auto')">Vista General</button>
-    <button onclick="moverCamara(this, '0deg 0deg auto')">Planta Superior</button>
-    <button onclick="moverCamara(this, '90deg 80deg auto')">Fachada Lateral</button>
-    <button onclick="moverCamara(this, '-135deg 70deg auto')">Vista Posterior</button>
+    <!-- A. HERO INMERSIVO (100dvh) -->
+    <section class="hero" aria-label="Presentación principal del proyecto">
+      <div class="hero-media media-frame">
+        <!--
+          REEMPLAZAR IMAGEN PRINCIPAL DEL HERO:
+          Coloca la fotografía de estudio de tu maqueta final en: assets/hero-maqueta.jpg
+        -->
+        <img
+          src="assets/hero-maqueta.jpg"
+          alt="Fotografía de estudio de la maqueta física final del proyecto arquitectónico"
+          class="hero-img"
+          data-placeholder-label="assets/hero-maqueta.jpg"
+          data-placeholder-hint="Fotografía principal de la maqueta física final en estudio oscuro (formato horizontal).">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-guides" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-lockup">
+          <p class="hero-tag">ENTREGA FINAL · PROYECTO ARQUITECTÓNICO</p>
+          <!-- REEMPLAZA AQUÍ EL TÍTULO MONUMENTAL DEL PROYECTO -->
+          <h1 class="hero-title">PABELLÓN DE ESTAR Y CONTEMPLACIÓN</h1>
+          <p class="hero-subtitle">Facultad de Arquitectura · UNAM — Taller Carlos Leduc Montaño</p>
+        </div>
+
+        <div class="hero-meta-right">
+          <span>MAQUETA FÍSICA · MODELO 3D · ESC. 1:50</span>
+          <span class="scroll-indicator">
+            <span class="scroll-line" aria-hidden="true"></span>
+            SCROLL · EXPLORAR OBRA
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. EXPLORADOR ESPACIAL 3D INTERACTIVO (SPLIT SCREEN 65% / 35%) -->
+    <section class="section-shell explorer-section" id="explorador-3d" aria-labelledby="title-explorer">
+      <div class="section-header reveal-up">
+        <div>
+          <p class="eyebrow">SECCIÓN 01 // MODELO TRIDIMENSIONAL INTERACTIVO</p>
+          <h2 class="section-title" id="title-explorer">Explorador Espacial de la Maqueta</h2>
+        </div>
+        <p class="section-desc">
+          Navega libremente en 360°, penetra en el interior mediante zoom profundo o haz doble clic (doble toque en móvil) sobre cualquier plano o pieza de mobiliario para centrar la cámara en ese punto.
+        </p>
+      </div>
+
+      <div class="explorer-grid reveal-up">
+        <!-- Columna Izquierda (65%): Visor 3D -->
+        <div class="viewer-stage">
+          <!-- Indicador de progreso de carga de maqueta.glb -->
+          <div class="mv-progress" id="mv-progress" aria-live="polite">
+            <div class="mv-progress-track">
+              <div class="mv-progress-bar" id="mv-progress-bar"></div>
+            </div>
+            <span class="mv-progress-label" id="mv-progress-text">CARGANDO MAQUETA 3D · 0%</span>
+          </div>
+
+          <!-- HUD Superior -->
+          <div class="viewer-hud-top">
+            <span class="hud-pill">
+              <span class="hud-dot" aria-hidden="true"></span>
+              <span id="mv-telemetry">PUNTO 01 · VISTA GENERAL</span>
+            </span>
+            <span class="hud-pill">ILUMINACIÓN CENITAL · 85° / 360°</span>
+          </div>
+
+          <!--
+            VISOR 3D (@google/model-viewer v3.5.0)
+            El archivo maqueta.glb se carga desde la raíz junto a index.html.
+          -->
+          <model-viewer
+            id="visor"
+            src="maqueta.glb"
+            alt="Modelo tridimensional interactivo de la maqueta arquitectónica"
+            camera-controls
+            touch-action="none"
+            shadow-intensity="1"
+            exposure="0.45"
+            camera-orbit="45deg 65deg auto"
+            min-camera-orbit="-Infinity 0deg 1%"
+            max-camera-orbit="Infinity 180deg 300%"
+            min-field-of-view="10deg"
+            max-field-of-view="45deg"
+            interpolation-decay="100">
+          </model-viewer>
+
+          <!-- HUD Inferior (con margen inferior seguro env(safe-area-inset-bottom)) -->
+          <div class="viewer-hud-bottom">
+            <div class="viewer-instructions">
+              1 dedo / clic: órbita 360° · Pellizco / rueda: zoom · Doble toque / doble clic: enfocar punto o mobiliario
+            </div>
+            <button type="button" class="btn-reset-3d" id="btn-reset-3d">
+              REINICIAR VISTA
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha (35%): Panel de Recorrido Guiado (4 puntos de interés) -->
+        <aside class="tour-panel" aria-label="Recorrido guiado por puntos de interés">
+          <div class="tour-panel-header">
+            <span class="tour-panel-title">RECORRIDO GUIADO</span>
+            <span class="tour-panel-count">04 PUNTOS DE INTERÉS</span>
+          </div>
+
+          <div class="tour-list">
+            <!-- Punto 01 -->
+            <div
+              class="tour-item is-active"
+              data-preset="01"
+              data-short="VISTA GENERAL"
+              data-orbit="45deg 65deg auto"
+              data-target="auto auto auto"
+              data-fov="32deg">
+              <button type="button" class="tour-btn" aria-expanded="true">
+                <div class="tour-btn-top">
+                  <span class="tour-btn-label">01 / Vista General y Emplazamiento</span>
+                  <span class="tour-btn-index">01</span>
+                </div>
+                <p class="tour-reading">
+                  Implantación del volumen principal respecto al basamento y sus ejes de aproximación.
+                  La volumetría equilibra masa cerrada y vanos contenidos para responder a la escala urbana.
+                  Desde esta perspectiva se lee la jerarquía de accesos y la silueta continua del conjunto.
+                </p>
+              </button>
+            </div>
+
+            <!-- Punto 02 -->
+            <div
+              class="tour-item"
+              data-preset="02"
+              data-short="PLANTA Y NIVELES"
+              data-orbit="0deg 10deg auto"
+              data-target="auto auto auto"
+              data-fov="26deg">
+              <button type="button" class="tour-btn" aria-expanded="false">
+                <div class="tour-btn-top">
+                  <span class="tour-btn-label">02 / Planta y Articulación de Niveles</span>
+                  <span class="tour-btn-index">02</span>
+                </div>
+                <p class="tour-reading">
+                  Lectura ortogonal que revela la retícula estructural y la secuencia programática en planta.
+                  Los desniveles interiores articulan zonas de transición, umbral y permanencia sin muros excesivos.
+                  La circulación recorre el perímetro y conecta visualmente los distintos planos horizontales.
+                </p>
+              </button>
+            </div>
+
+            <!-- Punto 03 -->
+            <div
+              class="tour-item"
+              data-preset="03"
+              data-short="CUBIERTAS Y LUZ"
+              data-orbit="115deg 56deg auto"
+              data-target="auto auto auto"
+              data-fov="26deg">
+              <button type="button" class="tour-btn" aria-expanded="false">
+                <div class="tour-btn-top">
+                  <span class="tour-btn-label">03 / Cubiertas y Entrada de Luz</span>
+                  <span class="tour-btn-index">03</span>
+                </div>
+                <p class="tour-reading">
+                  El sistema de cubiertas modula la incidencia solar mediante planos elevados y aberturas cenitales.
+                  La luz rasante baña los paramentos interiores, acentuando la profundidad de los desniveles.
+                  El contraste entre sombra proyectada y planos iluminados construye la atmósfera del espacio.
+                </p>
+              </button>
+            </div>
+
+            <!-- Punto 04 -->
+            <div
+              class="tour-item"
+              data-preset="04"
+              data-short="ESCALA Y MOBILIARIO"
+              data-orbit="24deg 78deg 45%"
+              data-target="auto auto auto"
+              data-fov="16deg">
+              <button type="button" class="tour-btn" aria-expanded="false">
+                <div class="tour-btn-top">
+                  <span class="tour-btn-label">04 / Escala Humana y Mobiliario (19 piezas)</span>
+                  <span class="tour-btn-index">04</span>
+                </div>
+                <p class="tour-reading">
+                  Acercamiento interior para verificar la escala humana frente a las 19 piezas de mobiliario dispuestas.
+                  La agrupación de sillas ordena áreas de encuentro, pausa y contemplación dentro del recinto.
+                  Haz doble clic o doble toque sobre cualquier silla para centrar y orbitar alrededor de ella.
+                </p>
+              </button>
+            </div>
+          </div>
+
+          <div class="tour-panel-footer">
+            <span>DOBLE CLIC / DOBLE TOQUE PARA ENFOQUE PUNTUAL</span>
+            <span>GLB · 19 PIEZAS</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- C. VISOR DE PLANIMETRÍA TÉCNICA CON LUPA / LIGHTBOX -->
+    <section class="section-shell" id="planimetria" aria-labelledby="title-planimetry">
+      <div class="section-header reveal-up">
+        <div>
+          <p class="eyebrow">SECCIÓN 02 // PLANIMETRÍA TÉCNICA EJECUTIVA</p>
+          <h2 class="section-title" id="title-planimetry">Documentación Gráfica y Dibujo</h2>
+        </div>
+        <p class="section-desc">
+          Selecciona cada lámina técnica o haz clic directamente sobre el dibujo para abrir el visor de pantalla completa con lupa fluida, zoom y arrastre libre sobre ejes, cotas y calidades de línea.
+        </p>
+      </div>
+
+      <div class="reveal-up">
+        <div class="planimetry-tabs" role="tablist" aria-label="Categorías de planimetría">
+          <button type="button" class="plan-tab is-active" role="tab" aria-selected="true" data-plan="planta">
+            [ 01. PLANTA ARQUITECTÓNICA ]
+          </button>
+          <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan="cortes">
+            [ 02. CORTES ]
+          </button>
+          <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan="alzados">
+            [ 03. ALZADOS ]
+          </button>
+          <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan="perspectivas">
+            [ 04. PERSPECTIVAS ]
+          </button>
+        </div>
+
+        <div class="plan-viewer-box">
+          <div class="plan-stage media-frame" id="plan-stage" title="Clic para inspeccionar en pantalla completa">
+            <div class="plan-stage-inner" id="plan-stage-inner">
+              <!--
+                REEMPLAZAR PLANIMETRÍA:
+                Las 4 rutas se cargan dinámicamente al cambiar de pestaña:
+                assets/plano-planta.jpg
+                assets/plano-cortes.jpg
+                assets/plano-alzados.jpg
+                assets/plano-perspectivas.jpg
+              -->
+              <img
+                id="plan-img"
+                src="assets/plano-planta.jpg"
+                alt="Planta arquitectónica del proyecto con ejes, cotas y mobiliario interior"
+                data-placeholder-label="assets/plano-planta.jpg"
+                data-placeholder-hint="Planta arquitectónica ejecutiva (formato horizontal recomendado).">
+            </div>
+            <span class="plan-hover-badge">CLIC PARA ZOOM +</span>
+          </div>
+
+          <div class="plan-meta-bar">
+            <div class="plan-meta-info">
+              <span class="plan-meta-code" id="plan-code">LÁMINA PL-01 · ESC. 1:50</span>
+              <p class="plan-meta-caption" id="plan-caption">
+                Distribución general, articulación de niveles, ejes estructurales y disposición de las 19 piezas de mobiliario.
+              </p>
+            </div>
+            <button type="button" class="btn-inspect" id="btn-inspect-plan">
+              Inspeccionar en Pantalla Completa (Zoom) ↗
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. GALERÍA EDITORIAL DE MAQUETA FINAL (ESTILO EL CROQUIS) -->
+    <section class="section-shell" id="galeria-maqueta" aria-labelledby="title-gallery">
+      <div class="section-header reveal-up">
+        <div>
+          <p class="eyebrow">SECCIÓN 03 // REGISTRO FOTOGRÁFICO DE MAQUETA</p>
+          <h2 class="section-title" id="title-gallery">Atmósfera, Luz y Espacialidad</h2>
+        </div>
+        <p class="section-desc">
+          Sesión fotográfica de la maqueta física final en estudio oscuro. El registro atiende la relación entre materia, espesor murario e incidencia de la luz natural sobre los planos interiores.
+        </p>
+      </div>
+
+      <div class="editorial-gallery">
+        <!-- Toma Panorámica Horizontal Superior -->
+        <article class="editorial-panoramic reveal-up">
+          <div
+            class="media-frame"
+            data-lightbox
+            data-lightbox-title="FIG. 01 — Toma panorámica de la maqueta física final">
+            <!--
+              REEMPLAZAR TOMA PANORÁMICA DE LA MAQUETA FINAL:
+              Coloca la fotografía panorámica en: assets/maqueta-panoramica.jpg
+            -->
+            <img
+              src="assets/maqueta-panoramica.jpg"
+              alt="Toma panorámica horizontal de la maqueta arquitectónica final bajo iluminación de estudio"
+              data-placeholder-label="assets/maqueta-panoramica.jpg"
+              data-placeholder-hint="Toma panorámica horizontal de conjunto de la maqueta final (proporción 21:9 o 16:9).">
+          </div>
+          <div class="marginalia">
+            <span class="marginalia-fig">FIG. 01 · PANORÁMICA</span>
+            <p class="marginalia-text">
+              Vista general del volumen asentado sobre el plano de desplante. La horizontalidad de la cubierta unifica los distintos niveles interiores y delimita un umbral contenido antes del ingreso principal.
+            </p>
+          </div>
+        </article>
+
+        <!-- Dos Tomas Verticales Asimétricas Abajo -->
+        <div class="editorial-verticals">
+          <article class="editorial-card reveal-up">
+            <div
+              class="media-frame"
+              data-lightbox
+              data-lightbox-title="FIG. 02 — Detalle espacial e ingreso de luz cenital">
+              <!--
+                REEMPLAZAR TOMA VERTICAL DE DETALLE 01:
+                Coloca la fotografía vertical en: assets/maqueta-detalle-1.jpg
+              -->
+              <img
+                src="assets/maqueta-detalle-1.jpg"
+                alt="Detalle vertical de la maqueta mostrando entrada de luz y juego de sombras interiores"
+                data-placeholder-label="assets/maqueta-detalle-1.jpg"
+                data-placeholder-hint="Fotografía vertical de detalle espacial e iluminación interior (proporción 3:4).">
+            </div>
+            <div class="marginalia">
+              <span class="marginalia-fig">FIG. 02 · LUZ Y UMBRAL</span>
+              <p class="marginalia-text">
+                Incidencia oblicua de la luz a través de las aberturas superiores. Las sombras proyectadas subrayan el ritmo estructural y revelan la continuidad entre desniveles.
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-card editorial-card--offset reveal-up">
+            <div
+              class="media-frame"
+              data-lightbox
+              data-lightbox-title="FIG. 03 — Escala interior, textura y mobiliario">
+              <!--
+                REEMPLAZAR TOMA VERTICAL DE DETALLE 02:
+                Coloca la fotografía vertical en: assets/maqueta-detalle-2.jpg
+              -->
+              <img
+                src="assets/maqueta-detalle-2.jpg"
+                alt="Detalle vertical de la maqueta mostrando textura de materiales y mobiliario interior a escala"
+                data-placeholder-label="assets/maqueta-detalle-2.jpg"
+                data-placeholder-hint="Fotografía vertical de detalle constructivo y mobiliario a escala (proporción 3:4).">
+            </div>
+            <div class="marginalia">
+              <span class="marginalia-fig">FIG. 03 · ESCALA INTERIOR</span>
+              <p class="marginalia-text">
+                Aproximación al espacio de permanencia interior donde las piezas de mobiliario calibran la escala humana y definen micro-ámbitos de lectura y contemplación.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE DE TRANSICIÓN A LA VISTA 02 -->
+    <section class="view-transition-block reveal-up" aria-label="Acceso a bitácora de proceso">
+      <div class="transition-copy">
+        <p class="eyebrow">DOCUMENTACIÓN METODOLÓGICA // APARTADO 02</p>
+        <h3>¿Cómo evolucionó la forma hasta la maqueta final?</h3>
+        <p>
+          Consulta la bitácora completa de taller: análisis de valores espaciales, maquetas de estudio en cartón, comparativa antes/después y láminas gráficas completas.
+        </p>
+      </div>
+      <button type="button" class="btn-view-cta" data-view-target="view-proceso">
+        EXPLORAR BITÁCORA Y PROCESO DE DISEÑO (02) →
+      </button>
+    </section>
+
+    <!-- E. CUADRO DE DATOS / SOLAPA ARQUITECTÓNICA (FOOTER) -->
+    <footer class="title-block-footer" aria-label="Solapa técnica del proyecto">
+      <div class="title-block-grid">
+        <div class="tb-cell tb-span-6">
+          <span class="tb-label">INSTITUCIÓN</span>
+          <span class="tb-value">Universidad Nacional Autónoma de México (UNAM) · Facultad de Arquitectura</span>
+        </div>
+        <div class="tb-cell tb-span-4">
+          <span class="tb-label">TALLER</span>
+          <span class="tb-value">Taller Carlos Leduc Montaño</span>
+        </div>
+        <div class="tb-cell tb-span-2">
+          <span class="tb-label">AÑO / CICLO</span>
+          <span class="tb-value">2026</span>
+        </div>
+
+        <div class="tb-cell tb-span-6">
+          <span class="tb-label">AUTORÍA Y EQUIPO</span>
+          <span class="tb-value">Angel Uriel Vargas Rivera</span>
+          <!-- Si trabajaste en equipo, reemplaza o agrega nombres aquí abajo -->
+          <span class="tb-value tb-value--muted">Coautores / Equipo: [ Espacio disponible para coautores ]</span>
+        </div>
+        <div class="tb-cell tb-span-4">
+          <span class="tb-label">CONTENIDO DE ENTREGA</span>
+          <span class="tb-value">Modelo 3D Interactivo, Planimetría Ejecutiva y Maqueta Física</span>
+        </div>
+        <div class="tb-cell tb-span-2">
+          <span class="tb-label">ESCALA · SISTEMA</span>
+          <span class="tb-value">1:50 · MÉTRICO</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       VISTA 02 · BITÁCORA DE PROCESO
+       ======================================================================== -->
+  <main id="view-proceso" class="app-view" aria-hidden="true">
+
+    <!-- Encabezado Editorial -->
+    <section class="process-hero">
+      <p class="eyebrow">APARTADO 02 // BITÁCORA METODOLÓGICA DE TALLER</p>
+      <h1 class="process-hero-title">Del análisis espacial a la síntesis formal.</h1>
+      <p class="process-hero-lead">
+        Registro cronológico del proceso de diseño desarrollado en el Taller Carlos Leduc Montaño.
+        Este archivo documenta las hipótesis iniciales, los esquemas de valores del espacio, las pruebas volumétricas en maquetas de estudio y las láminas completas que dieron origen a la obra final.
+      </p>
+    </section>
+
+    <!-- Barra de Filtros Interactivos -->
+    <div class="filter-bar-wrap" role="region" aria-label="Filtros de etapa del proceso">
+      <div class="filter-bar">
+        <button type="button" class="filter-btn is-active" data-filter="all">[ TODO ]</button>
+        <button type="button" class="filter-btn" data-filter="analisis">[ 01. VALORES Y ANÁLISIS ]</button>
+        <button type="button" class="filter-btn" data-filter="maquetas">[ 02. MAQUETAS DE ESTUDIO ]</button>
+        <button type="button" class="filter-btn" data-filter="laminas">[ 03. LÁMINAS DE TALLER ]</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 01 · CONCEPTUALIZACIÓN, VALORES Y LECTURA DEL ESPACIO -->
+    <section class="section-shell process-stage" data-stage="analisis" aria-labelledby="stage-01-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">ETAPA 01 // VALORES Y ANÁLISIS</p>
+          <h2 class="section-title" id="stage-01-title">Conceptualización y Lectura del Espacio</h2>
+        </div>
+        <p class="section-desc">
+          Láminas diagnósticas, diagramas rectores y notas conceptuales sobre orientación solar, secuencias de recorrido y valores arquitectónicos. Haz clic en cualquier tarjeta para ampliarla.
+        </p>
+      </div>
+
+      <div class="analysis-grid">
+        <article class="analysis-card" data-lightbox data-lightbox-title="ETAPA 01 · Lámina 01 — Partido arquitectónico y valores espaciales">
+          <div class="media-frame">
+            <!-- REEMPLAZAR IMAGEN DE ANÁLISIS 01: assets/analisis-01.jpg -->
+            <img
+              src="assets/analisis-01.jpg"
+              alt="Lámina de análisis de valores espaciales y partido arquitectónico"
+              data-placeholder-label="assets/analisis-01.jpg"
+              data-placeholder-hint="Esquema de valores espaciales y partido conceptual.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">ANÁLISIS 01 · VALORES</span>
+            <h3 class="analysis-title">Partido Arquitectónico y Jerarquía</h3>
+            <p class="analysis-note">
+              Definición de ejes rectores, relación lleno-vacío y transición gradual entre el espacio exterior público y el recinto interior de permanencia.
+            </p>
+          </div>
+        </article>
+
+        <article class="analysis-card" data-lightbox data-lightbox-title="ETAPA 01 · Lámina 02 — Lectura climática y soleamiento">
+          <div class="media-frame">
+            <!-- REEMPLAZAR IMAGEN DE ANÁLISIS 02: assets/analisis-02.jpg -->
+            <img
+              src="assets/analisis-02.jpg"
+              alt="Diagrama de análisis climático, asoleamiento y ventilación cruzada"
+              data-placeholder-label="assets/analisis-02.jpg"
+              data-placeholder-hint="Diagrama de sitio, asoleamiento y flujos de viento.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">ANÁLISIS 02 · CONTEXTO Y LUZ</span>
+            <h3 class="analysis-title">Asoleamiento y Comportamiento Lumínico</h3>
+            <p class="analysis-note">
+              Estudio de trayectorias solares y orientación de cubiertas para controlar el deslumbramiento directo y privilegiar luz difusa constante.
+            </p>
+          </div>
+        </article>
+
+        <article class="analysis-card" data-lightbox data-lightbox-title="ETAPA 01 · Lámina 03 — Programa y articulación de niveles">
+          <div class="media-frame">
+            <!-- REEMPLAZAR IMAGEN DE ANÁLISIS 03: assets/analisis-03.jpg -->
+            <img
+              src="assets/analisis-03.jpg"
+              alt="Esquema programático y diagrama de articulación de desniveles"
+              data-placeholder-label="assets/analisis-03.jpg"
+              data-placeholder-hint="Esquema programático y articulación vertical de niveles.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">ANÁLISIS 03 · PROGRAMA</span>
+            <h3 class="analysis-title">Articulación de Niveles y Circulación</h3>
+            <p class="analysis-note">
+              Zonificación mediante plataformas y medios niveles que permiten continuidad visual sin fragmentar los ámbitos de reunión.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ETAPA 02 · EXPLORACIÓN VOLUMÉTRICA (MAQUETAS DE PROCESO) -->
+    <section class="section-shell process-stage" data-stage="maquetas" aria-labelledby="stage-02-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">ETAPA 02 // EXPLORACIÓN VOLUMÉTRICA</p>
+          <h2 class="section-title" id="stage-02-title">Maquetas de Estudio y Evolución Formal</h2>
+        </div>
+        <p class="section-desc">
+          Comparativa directa entre la primera maqueta de trabajo en cartón y la resolución final, junto con la secuencia horizontal de iteraciones estructurales y volumétricas.
+        </p>
+      </div>
+
+      <!-- Comparador Interactivo Antes / Después -->
+      <div class="compare-wrapper">
+        <div class="compare-header">
+          <span class="eyebrow">COMPARADOR INTERACTIVO · ARRASTRA EL DESLIZADOR HORIZONTAL</span>
+          <span class="eyebrow">01 / MAQUETA DE ESTUDIO EN CARTÓN VS. 02 / MAQUETA FINAL</span>
+        </div>
+
+        <div
+          class="compare-stage"
+          id="compare-stage"
+          role="slider"
+          tabindex="0"
+          aria-label="Comparador antes y después entre maqueta inicial de estudio y maqueta final"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50">
+          <!-- Capa Después (Maqueta Final) -->
+          <div class="compare-layer compare-layer--after media-frame">
+            <!-- REEMPLAZAR IMAGEN DESPUÉS: assets/proceso-despues.jpg -->
+            <img
+              src="assets/proceso-despues.jpg"
+              alt="Maqueta física final terminada desde el mismo ángulo de comparación"
+              data-placeholder-label="assets/proceso-despues.jpg"
+              data-placeholder-hint="Maqueta final (mismo encuadre que proceso-antes.jpg).">
+          </div>
+
+          <!-- Capa Antes (Primera Maqueta de Estudio en Cartón) -->
+          <div class="compare-layer compare-layer--before media-frame" id="compare-before">
+            <!-- REEMPLAZAR IMAGEN ANTES: assets/proceso-antes.jpg -->
+            <img
+              src="assets/proceso-antes.jpg"
+              alt="Primera maqueta de estudio en cartón durante el proceso inicial"
+              data-placeholder-label="assets/proceso-antes.jpg"
+              data-placeholder-hint="Primera maqueta de estudio en cartón (mismo encuadre que proceso-despues.jpg).">
+          </div>
+
+          <span class="compare-badge compare-badge--left">ANTES · MAQUETA DE ESTUDIO</span>
+          <span class="compare-badge compare-badge--right">DESPUÉS · MAQUETA FINAL</span>
+
+          <div class="compare-divider" id="compare-divider" aria-hidden="true"></div>
+          <div class="compare-handle" id="compare-handle" aria-hidden="true">⇄</div>
+        </div>
+      </div>
+
+      <!-- Carrusel Horizontal de Proceso -->
+      <div>
+        <div class="carousel-header">
+          <span class="eyebrow">ITERACIONES INTERMEDIAS DE VOLUMEN Y ESTRUCTURA (DESLIZA O HAZ CLIC PARA AMPLIAR)</span>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Iteración anterior">← ANTERIOR</button>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Siguiente iteración">SIGUIENTE →</button>
+          </div>
+        </div>
+
+        <div class="process-carousel" id="process-carousel">
+          <article class="carousel-card" data-lightbox data-lightbox-title="ITERACIÓN 01 — Primeros volúmenes de masa en cartón gris">
+            <div class="media-frame">
+              <!-- REEMPLAZAR ITERACIÓN 01: assets/proceso-iter-01.jpg -->
+              <img
+                src="assets/proceso-iter-01.jpg"
+                alt="Iteración volumétrica 01 en cartón gris"
+                data-placeholder-label="assets/proceso-iter-01.jpg"
+                data-placeholder-hint="Iteración volumétrica 01.">
+            </div>
+            <div class="carousel-card-body">
+              <span class="eyebrow">ITERACIÓN 01 · MASA INICIAL</span>
+              <p class="analysis-note">Primer acercamiento volumétrico para probar proporciones de desplante y relación con el sitio.</p>
+            </div>
+          </article>
+
+          <article class="carousel-card" data-lightbox data-lightbox-title="ITERACIÓN 02 — Sustracción y patios interiores">
+            <div class="media-frame">
+              <!-- REEMPLAZAR ITERACIÓN 02: assets/proceso-iter-02.jpg -->
+              <img
+                src="assets/proceso-iter-02.jpg"
+                alt="Iteración 02 explorando sustracciones y vacíos interiores"
+                data-placeholder-label="assets/proceso-iter-02.jpg"
+                data-placeholder-hint="Iteración volumétrica 02.">
+            </div>
+            <div class="carousel-card-body">
+              <span class="eyebrow">ITERACIÓN 02 · VACÍOS</span>
+              <p class="analysis-note">Sustracción de masa para generar entradas de aire, patios intermedios y visuales cruzadas.</p>
+            </div>
+          </article>
+
+          <article class="carousel-card" data-lightbox data-lightbox-title="ITERACIÓN 03 — Sistema de cubiertas y modulaciones">
+            <div class="media-frame">
+              <!-- REEMPLAZAR ITERACIÓN 03: assets/proceso-iter-03.jpg -->
+              <img
+                src="assets/proceso-iter-03.jpg"
+                alt="Iteración 03 probando inclinación y estructura de cubiertas"
+                data-placeholder-label="assets/proceso-iter-03.jpg"
+                data-placeholder-hint="Iteración estructural y cubiertas 03.">
+            </div>
+            <div class="carousel-card-body">
+              <span class="eyebrow">ITERACIÓN 03 · CUBIERTAS</span>
+              <p class="analysis-note">Ajuste de peraltes estructurales y lucernarios para calibrar la entrada de luz cenital.</p>
+            </div>
+          </article>
+
+          <article class="carousel-card" data-lightbox data-lightbox-title="ITERACIÓN 04 — Pruebas de escala interior y mobiliario">
+            <div class="media-frame">
+              <!-- REEMPLAZAR ITERACIÓN 04: assets/proceso-iter-04.jpg -->
+              <img
+                src="assets/proceso-iter-04.jpg"
+                alt="Iteración 04 con pruebas de escala interior y mobiliario"
+                data-placeholder-label="assets/proceso-iter-04.jpg"
+                data-placeholder-hint="Iteración de escala interior 04.">
+            </div>
+            <div class="carousel-card-body">
+              <span class="eyebrow">ITERACIÓN 04 · ESCALA INTERIOR</span>
+              <p class="analysis-note">Validación de alturas libres, mobiliario interior y textura final previa al modelo definitivo.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 03 · SÍNTESIS GRÁFICA Y LÁMINAS COMPLETAS -->
+    <section class="section-shell process-stage" data-stage="laminas" aria-labelledby="stage-03-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">ETAPA 03 // SÍNTESIS GRÁFICA</p>
+          <h2 class="section-title" id="stage-03-title">Láminas Completas de Entrega</h2>
+        </div>
+        <p class="section-desc">
+          Composición integral de las láminas de taller que reúnen memoria descriptiva, diagramas, planimetría y vistas de conjunto. Haz clic sobre cada lámina para inspeccionarla en zoom.
+        </p>
+      </div>
+
+      <div class="sheets-grid">
+        <article class="sheet-card" data-lightbox data-lightbox-title="LÁMINA 01 — Síntesis Conceptual y Emplazamiento">
+          <div class="media-frame">
+            <!-- REEMPLAZAR LÁMINA COMPLETA 01: assets/lamina-01.jpg -->
+            <img
+              src="assets/lamina-01.jpg"
+              alt="Lámina completa de entrega 01 con síntesis conceptual y emplazamiento"
+              data-placeholder-label="assets/lamina-01.jpg"
+              data-placeholder-hint="Lámina completa de entrega 01 en alta resolución.">
+          </div>
+          <div class="sheet-meta">
+            <div>
+              <span class="eyebrow">LÁMINA DE TALLER 01</span>
+              <h3 class="analysis-title">Síntesis Conceptual y Urbano-Arquitectónica</h3>
+            </div>
+            <span class="btn-inspect">AMPLIAR ↗</span>
+          </div>
+        </article>
+
+        <article class="sheet-card" data-lightbox data-lightbox-title="LÁMINA 02 — Desarrollo Arquitectónico y Constructivo">
+          <div class="media-frame">
+            <!-- REEMPLAZAR LÁMINA COMPLETA 02: assets/lamina-02.jpg -->
+            <img
+              src="assets/lamina-02.jpg"
+              alt="Lámina completa de entrega 02 con desarrollo arquitectónico y detalles"
+              data-placeholder-label="assets/lamina-02.jpg"
+              data-placeholder-hint="Lámina completa de entrega 02 en alta resolución.">
+          </div>
+          <div class="sheet-meta">
+            <div>
+              <span class="eyebrow">LÁMINA DE TALLER 02</span>
+              <h3 class="analysis-title">Desarrollo Espacial, Estructura y Detalle</h3>
+            </div>
+            <span class="btn-inspect">AMPLIAR ↗</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOTÓN DE REGRESO A VISTA 01 -->
+    <section class="view-transition-block" aria-label="Regresar al proyecto final">
+      <div class="transition-copy">
+        <p class="eyebrow">OBRA TERMINADA // APARTADO 01</p>
+        <h3>Volver a la experiencia principal del proyecto final</h3>
+        <p>
+          Explora nuevamente la maqueta tridimensional interactiva, la planimetría ejecutiva con lupa y la galería fotográfica final.
+        </p>
+      </div>
+      <button type="button" class="btn-view-cta btn-view-cta--outline" data-view-target="view-final">
+        ← VOLVER AL PROYECTO FINAL (01)
+      </button>
+    </section>
+
+    <!-- Solapa repetida para coherencia editorial en Vista 02 -->
+    <footer class="title-block-footer" aria-label="Solapa técnica del proyecto">
+      <div class="title-block-grid">
+        <div class="tb-cell tb-span-6">
+          <span class="tb-label">INSTITUCIÓN</span>
+          <span class="tb-value">Universidad Nacional Autónoma de México (UNAM) · Facultad de Arquitectura</span>
+        </div>
+        <div class="tb-cell tb-span-4">
+          <span class="tb-label">TALLER</span>
+          <span class="tb-value">Taller Carlos Leduc Montaño</span>
+        </div>
+        <div class="tb-cell tb-span-2">
+          <span class="tb-label">AÑO / CICLO</span>
+          <span class="tb-value">2026</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       MODAL LIGHTBOX GLOBAL CON ZOOM Y ARRASTRE LIBRE
+       ======================================================================== -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-caption">
+    <div class="lightbox-topbar">
+      <span class="lightbox-caption" id="lightbox-caption">INSPECCIÓN DE LÁMINA</span>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Alejar zoom">−</button>
+        <span class="lb-zoom-readout" id="lb-zoom-readout">100%</span>
+        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Acercar zoom">+</button>
+        <button type="button" class="lb-btn" id="lb-zoom-reset">AJUSTAR</button>
+        <button type="button" class="lb-btn" id="lb-close" aria-label="Cerrar visor">CERRAR ×</button>
+      </div>
+    </div>
+
+    <div class="lightbox-canvas" id="lightbox-canvas">
+      <img src="" alt="" class="lightbox-img" id="lightbox-img">
+      <div class="lightbox-hint">
+        Rueda / pellizco para zoom · Arrastra para recorrer ejes y cotas · Doble clic para 240% · ESC para cerrar
+      </div>
+    </div>
   </div>
-
-  <script>
-    const visor = document.getElementById('visor');
-
-    function moverCamara(boton, orbita) {
-      document.querySelectorAll('.controles button').forEach(b => b.classList.remove('activo'));
-      boton.classList.add('activo');
-      visor.cameraTarget = 'auto auto auto';
-      visor.cameraOrbit = orbita;
-      visor.fieldOfView = '30deg';
-    }
-
-    function enfocarPunto(clientX, clientY) {
-      const impacto = visor.positionAndNormalFromPoint(clientX, clientY);
-      if (!impacto) return;
-      const { x, y, z } = impacto.position;
-      visor.cameraTarget = `${x}m ${y}m ${z}m`;
-      const orbitaActual = visor.getCameraOrbit();
-      const dims = visor.getDimensions();
-      const distanciaDetalle = Math.max(dims.x, dims.y, dims.z) * 0.14;
-      visor.cameraOrbit = `${orbitaActual.theta}rad ${orbitaActual.phi}rad ${distanciaDetalle}m`;
-    }
-
-    visor.addEventListener('dblclick', (e) => enfocarPunto(e.clientX, e.clientY));
-
-    let ultimoToque = 0;
-    visor.addEventListener('touchend', (e) => {
-      if (e.touches.length > 0) return;
-      const ahora = Date.now();
-      if (ahora - ultimoToque < 300 && e.changedTouches.length === 1) {
-        const toque = e.changedTouches[0];
-        enfocarPunto(toque.clientX, toque.clientY);
-      }
-      ultimoToque = ahora;
-    });
-
-    visor.addEventListener('load', () => {
-      const simboloEscena = Object.getOwnPropertySymbols(visor).find(s => s.description === 'scene');
-      const escena = visor[simboloEscena];
-      if (!escena) return;
-
-      const dims = visor.getDimensions();
-      const maxDim = Math.max(dims.x, dims.y, dims.z) || 10;
-      const distanciaSol = maxDim * 2;
-      const alcance = maxDim * 1.2;
-
-      escena.traverse((obj) => {
-        if (obj.isMesh) {
-          obj.castShadow = true;
-          obj.receiveShadow = true;
-        }
-      });
-
-      const LuzDireccional = escena.shadowLight ? escena.shadowLight.constructor : null;
-      if (LuzDireccional) {
-        const solPropio = new LuzDireccional(0xffffff, 2.8);
-        solPropio.castShadow = true;
-        solPropio.shadow.mapSize.set(2048, 2048);
-        solPropio.shadow.bias = -0.0005;
-        solPropio.shadow.normalBias = maxDim * 0.003;
-        solPropio.shadow.camera.left = -alcance;
-        solPropio.shadow.camera.right = alcance;
-        solPropio.shadow.camera.top = alcance;
-        solPropio.shadow.camera.bottom = -alcance;
-        solPropio.shadow.camera.near = 0.01;
-        solPropio.shadow.camera.far = distanciaSol * 3;
-        solPropio.shadow.camera.updateProjectionMatrix();
-
-        const azimut = (360 * Math.PI) / 180;
-        const elevacion = (85 * Math.PI) / 180;
-        const rHorizontal = Math.cos(elevacion) * distanciaSol;
-
-        solPropio.position.set(
-          Math.cos(azimut) * rHorizontal,
-          Math.sin(elevacion) * distanciaSol,
-          Math.sin(azimut) * rHorizontal
-        );
-        solPropio.target.position.set(0, 0, 0);
-        solPropio.target.updateMatrixWorld();
-
-        escena.add(solPropio);
-        escena.add(solPropio.target);
-      }
-    });
-  </script>
 
 </body>
 </html>
