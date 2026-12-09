@@ -281,16 +281,16 @@
       <div class="reveal-up">
         <div class="planimetry-tabs" role="tablist" aria-label="Categorías de planimetría">
           <button type="button" class="plan-tab is-active" role="tab" aria-selected="true" data-plan="planta">
-            [ 01. PLANTA ARQUITECTÓNICA ]
+            [ 01. PLANTA FINAL ]
           </button>
           <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan="cortes">
-            [ 02. CORTES ]
+            [ 02. FACHADAS Y CORTES 1–2 ]
           </button>
           <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan="alzados">
-            [ 03. ALZADOS ]
+            [ 03. FACHADAS Y CORTES 2–2 ]
           </button>
           <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan="perspectivas">
-            [ 04. PERSPECTIVAS ]
+            [ 04. APUNTES PERSPECTIVOS ]
           </button>
         </div>
 
@@ -298,18 +298,17 @@
           <div class="plan-stage media-frame" id="plan-stage" title="Clic para inspeccionar en pantalla completa">
             <div class="plan-stage-inner" id="plan-stage-inner">
               <!--
-                REEMPLAZAR PLANIMETRÍA:
-                Las 4 rutas se cargan dinámicamente al cambiar de pestaña:
-                assets/plano-planta.jpg
-                assets/plano-cortes.jpg
-                assets/plano-alzados.jpg
-                assets/plano-perspectivas.jpg
+                PLANIMETRÍA FINAL COMPLETA:
+                assets/PLANTAFINAL.webp
+                assets/fachadasycortestransversalesfinales.webp
+                assets/fachadasycorteslongitudinalesfinales.webp
+                assets/apuntesperspectivosfinales.webp
               -->
               <img
                 id="plan-img"
-                src="assets/plano-planta.jpg"
-                alt="Planta arquitectónica del proyecto con ejes, cotas y mobiliario interior"
-                data-placeholder-label="assets/plano-planta.jpg"
+                src="assets/PLANTAFINAL.webp"
+                alt="Planta final del Pabellón de Estar y Contemplación con niveles NPT, cortes y las 19 piezas curadas"
+                data-placeholder-label="assets/PLANTAFINAL.webp"
                 data-placeholder-hint="Planta arquitectónica ejecutiva (formato horizontal recomendado).">
             </div>
             <span class="plan-hover-badge">CLIC PARA ZOOM +</span>
@@ -317,9 +316,9 @@
 
           <div class="plan-meta-bar">
             <div class="plan-meta-info">
-              <span class="plan-meta-code" id="plan-code">LÁMINA PL-01 · ESC. 1:50</span>
+              <span class="plan-meta-code" id="plan-code">LÁMINA PL-01 · PLANTA FINAL · ESC. 1:50</span>
               <p class="plan-meta-caption" id="plan-caption">
-                Distribución general, articulación de niveles, ejes estructurales y disposición de las 19 piezas de mobiliario.
+                Planta arquitectónica definitiva (Esc. 1:50): niveles NPT, proyecciones de cubiertas, ejes de corte A-A' / B-B' y emplazamiento de las 19 sillas.
               </p>
             </div>
             <button type="button" class="btn-inspect" id="btn-inspect-plan">
@@ -450,9 +449,8 @@
 
         <div class="tb-cell tb-span-6">
           <span class="tb-label">AUTORÍA Y EQUIPO</span>
-          <span class="tb-value">Angel Uriel Vargas Rivera</span>
-          <!-- Si trabajaste en equipo, reemplaza o agrega nombres aquí abajo -->
-          <span class="tb-value tb-value--muted">Coautores / Equipo: [ Espacio disponible para coautores ]</span>
+          <span class="tb-value">Ángel Uriel Vargas Rivera · Dante Ramos Aguilar</span>
+          <span class="tb-value tb-value--muted">Facultad de Arquitectura · UNAM — Taller Carlos Leduc Montaño</span>
         </div>
         <div class="tb-cell tb-span-4">
           <span class="tb-label">CONTENIDO DE ENTREGA</span>
@@ -473,110 +471,644 @@
 
     <!-- Encabezado Editorial -->
     <section class="process-hero">
-      <p class="eyebrow">APARTADO 02 // BITÁCORA METODOLÓGICA DE TALLER</p>
-      <h1 class="process-hero-title">Del análisis espacial a la síntesis formal.</h1>
+      <p class="eyebrow">APARTADO 02 // BITÁCORA METODOLÓGICA DE TALLER (00 → 17)</p>
+      <h1 class="process-hero-title">Del análisis del sitio a la síntesis expositiva.</h1>
       <p class="process-hero-lead">
-        Registro cronológico del proceso de diseño desarrollado en el Taller Carlos Leduc Montaño.
-        Este archivo documenta las hipótesis iniciales, los esquemas de valores del espacio, las pruebas volumétricas en maquetas de estudio y las láminas completas que dieron origen a la obra final.
+        Registro cronológico del proceso de diseño desarrollado en el Taller Carlos Leduc Montaño por Ángel Uriel Vargas Rivera y Dante Ramos Aguilar.
+        La bitácora recorre las 18 láminas de taller en orden evolutivo: desde la repentina inicial y el estudio del sitio en Ciudad Universitaria, pasando por la curaduría de las 19 sillas (México y USA), el diseño de vestíbulo y salas temáticas, hasta los planos preliminares de conjunto.
       </p>
     </section>
 
     <!-- Barra de Filtros Interactivos -->
     <div class="filter-bar-wrap" role="region" aria-label="Filtros de etapa del proceso">
       <div class="filter-bar">
-        <button type="button" class="filter-btn is-active" data-filter="all">[ TODO ]</button>
-        <button type="button" class="filter-btn" data-filter="analisis">[ 01. VALORES Y ANÁLISIS ]</button>
-        <button type="button" class="filter-btn" data-filter="maquetas">[ 02. MAQUETAS DE ESTUDIO ]</button>
-        <button type="button" class="filter-btn" data-filter="laminas">[ 03. LÁMINAS DE TALLER ]</button>
+        <button type="button" class="filter-btn is-active" data-filter="all">[ TODO (18 LÁMINAS) ]</button>
+        <button type="button" class="filter-btn" data-filter="analisis">[ 01. SITIO Y CURADURÍA (00–04) ]</button>
+        <button type="button" class="filter-btn" data-filter="salas">[ 02. VESTÍBULO Y SALAS (05–13) ]</button>
+        <button type="button" class="filter-btn" data-filter="laminas">[ 03. PRELIMINARES DE CONJUNTO (14–17) ]</button>
+        <button type="button" class="filter-btn" data-filter="maquetas">[ 04. MAQUETAS DE ESTUDIO ]</button>
       </div>
     </div>
 
-    <!-- ETAPA 01 · CONCEPTUALIZACIÓN, VALORES Y LECTURA DEL ESPACIO -->
+    <!-- ETAPA 01 · REPENTINA, ANÁLISIS DE SITIO, ACCESOS Y CURADURÍA (00 – 04) -->
     <section class="section-shell process-stage" data-stage="analisis" aria-labelledby="stage-01-title">
       <div class="section-header">
         <div>
-          <p class="eyebrow">ETAPA 01 // VALORES Y ANÁLISIS</p>
-          <h2 class="section-title" id="stage-01-title">Conceptualización y Lectura del Espacio</h2>
+          <p class="eyebrow">ETAPA 01 // ORIGEN DEL PROYECTO (LÁMINAS 00 – 04)</p>
+          <h2 class="section-title" id="stage-01-title">Repentina, Sitio en CU y Curaduría</h2>
         </div>
         <p class="section-desc">
-          Láminas diagnósticas, diagramas rectores y notas conceptuales sobre orientación solar, secuencias de recorrido y valores arquitectónicos. Haz clic en cualquier tarjeta para ampliarla.
+          Primeras aproximaciones espaciales, diagnóstico del terreno en Ciudad Universitaria (eje Biblioteca Central – Rectoría – Estadio Olímpico), valoración de accesos y selección del criterio curatorial México / USA. Haz clic en cualquier lámina para inspeccionarla con lupa.
         </p>
       </div>
 
       <div class="analysis-grid">
-        <article class="analysis-card" data-lightbox data-lightbox-title="ETAPA 01 · Lámina 01 — Partido arquitectónico y valores espaciales">
+        <!-- 00 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 00 — Primera repentina introductoria: Silla Willow">
           <div class="media-frame">
-            <!-- REEMPLAZAR IMAGEN DE ANÁLISIS 01: assets/analisis-01.jpg -->
+            <span class="process-step-badge">00 · INICIO</span>
             <img
-              src="assets/analisis-01.jpg"
-              alt="Lámina de análisis de valores espaciales y partido arquitectónico"
-              data-placeholder-label="assets/analisis-01.jpg"
-              data-placeholder-hint="Esquema de valores espaciales y partido conceptual.">
+              src="assets/primerarepentinaintroduccion(0).webp"
+              alt="Lámina 00: primera repentina introductoria enfocada en la Silla Willow y su relación con el espacio"
+              data-placeholder-label="assets/primerarepentinaintroduccion(0).webp"
+              data-placeholder-hint="Lámina 00: Repentina introductoria.">
           </div>
           <div class="analysis-body">
-            <span class="eyebrow">ANÁLISIS 01 · VALORES</span>
-            <h3 class="analysis-title">Partido Arquitectónico y Jerarquía</h3>
+            <span class="eyebrow">LÁMINA 00 · REPENTINA</span>
+            <h3 class="analysis-title">Primera Repentina: Silla Willow</h3>
             <p class="analysis-note">
-              Definición de ejes rectores, relación lleno-vacío y transición gradual entre el espacio exterior público y el recinto interior de permanencia.
+              Ejercicio introductorio de aproximación espacial alrededor de una pieza central: pruebas de escalonamientos, bases de exposición y cambios de nivel en planta y corte.
             </p>
           </div>
         </article>
 
-        <article class="analysis-card" data-lightbox data-lightbox-title="ETAPA 01 · Lámina 02 — Lectura climática y soleamiento">
+        <!-- 01 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 01 — Análisis del sitio de exposición en Ciudad Universitaria">
           <div class="media-frame">
-            <!-- REEMPLAZAR IMAGEN DE ANÁLISIS 02: assets/analisis-02.jpg -->
+            <span class="process-step-badge">01 · SITIO</span>
             <img
-              src="assets/analisis-02.jpg"
-              alt="Diagrama de análisis climático, asoleamiento y ventilación cruzada"
-              data-placeholder-label="assets/analisis-02.jpg"
-              data-placeholder-hint="Diagrama de sitio, asoleamiento y flujos de viento.">
+              src="assets/analisis_De_sitio(1).webp"
+              alt="Lámina 01: análisis del sitio de exposición entre Estadio Olímpico, Rectoría y Biblioteca Central"
+              data-placeholder-label="assets/analisis_De_sitio(1).webp"
+              data-placeholder-hint="Lámina 01: Análisis de sitio.">
           </div>
           <div class="analysis-body">
-            <span class="eyebrow">ANÁLISIS 02 · CONTEXTO Y LUZ</span>
-            <h3 class="analysis-title">Asoleamiento y Comportamiento Lumínico</h3>
+            <span class="eyebrow">LÁMINA 01 · CONTEXTO UNAM</span>
+            <h3 class="analysis-title">Análisis del Sitio de Exposición</h3>
             <p class="analysis-note">
-              Estudio de trayectorias solares y orientación de cubiertas para controlar el deslumbramiento directo y privilegiar luz difusa constante.
+              Lectura de la retícula existente (18 cuadros), muros y plataformas adyacentes, recorrido solar, sombras máximas y visuales previsibles hacia el Estadio Olímpico y la Biblioteca.
             </p>
           </div>
         </article>
 
-        <article class="analysis-card" data-lightbox data-lightbox-title="ETAPA 01 · Lámina 03 — Programa y articulación de niveles">
+        <!-- 02 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 02 — Tres propuestas de acceso al pabellón">
           <div class="media-frame">
-            <!-- REEMPLAZAR IMAGEN DE ANÁLISIS 03: assets/analisis-03.jpg -->
+            <span class="process-step-badge">02 · ACCESO</span>
             <img
-              src="assets/analisis-03.jpg"
-              alt="Esquema programático y diagrama de articulación de desniveles"
-              data-placeholder-label="assets/analisis-03.jpg"
-              data-placeholder-hint="Esquema programático y articulación vertical de niveles.">
+              src="assets/propuestasdeentrada(2).webp"
+              alt="Lámina 02: comparativa de 3 propuestas de acceso desde Estadio/Insurgentes, Islas/Rectoría y Jardín del Edén"
+              data-placeholder-label="assets/propuestasdeentrada(2).webp"
+              data-placeholder-hint="Lámina 02: Propuestas de entrada.">
           </div>
           <div class="analysis-body">
-            <span class="eyebrow">ANÁLISIS 03 · PROGRAMA</span>
-            <h3 class="analysis-title">Articulación de Niveles y Circulación</h3>
+            <span class="eyebrow">LÁMINA 02 · EMPLAZAMIENTO</span>
+            <h3 class="analysis-title">Tres Propuestas de Acceso</h3>
             <p class="analysis-note">
-              Zonificación mediante plataformas y medios niveles que permiten continuidad visual sin fragmentar los ámbitos de reunión.
+              Evaluación de flujos de llegada desde Insurgentes/Estadio, Islas/Rectoría y Jardín del Edén. Comparativa de pros, contras, visibilidad desde la explanada y control de ingreso.
+            </p>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 03 — Curaduría de objetos y criterios de clasificación">
+          <div class="media-frame">
+            <span class="process-step-badge">03 · CURADURÍA</span>
+            <img
+              src="assets/curaduriadeobjetos(3).webp"
+              alt="Lámina 03: curaduría de objetos comparando criterio A (Origen), criterio B (Época) y criterio C (Uso)"
+              data-placeholder-label="assets/curaduriadeobjetos(3).webp"
+              data-placeholder-hint="Lámina 03: Curaduría de objetos.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 03 · PROGRAMA EXPOSITIVO</span>
+            <h3 class="analysis-title">Curaduría de Objetos (3 Criterios)</h3>
+            <p class="analysis-note">
+              Clasificación del acervo de mobiliario bajo tres posibles lecturas curatoriales: A) Origen (México vs. USA), B) Época (años 50 vs. 80/90) y C) Uso real frente a obras conceptuales.
+            </p>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 04 — Valoración y elección del criterio curatorial: Origen (México / USA)">
+          <div class="media-frame">
+            <span class="process-step-badge">04 · CRITERIO</span>
+            <img
+              src="assets/valoracionelecciondecriterio(4).webp"
+              alt="Lámina 04: matriz de valoración pros y contras y selección final del criterio Origen México y USA"
+              data-placeholder-label="assets/valoracionelecciondecriterio(4).webp"
+              data-placeholder-hint="Lámina 04: Valoración y elección de criterio.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 04 · DECISIÓN RECTORA</span>
+            <h3 class="analysis-title">Valoración y Elección de Criterio</h3>
+            <p class="analysis-note">
+              Matriz comparativa de pros y contras que consolida el criterio de <strong>Origen: México y USA</strong> como eje narrativo del pabellón, acompañado del catálogo ilustrado de piezas.
             </p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ETAPA 02 · EXPLORACIÓN VOLUMÉTRICA (MAQUETAS DE PROCESO) -->
-    <section class="section-shell process-stage" data-stage="maquetas" aria-labelledby="stage-02-title">
+    <!-- ETAPA 02 · DISEÑO DE VESTÍBULO E INTENCIONES POR SALA (05 – 13) -->
+    <section class="section-shell process-stage" data-stage="salas" aria-labelledby="stage-02-salas-title">
       <div class="section-header">
         <div>
-          <p class="eyebrow">ETAPA 02 // EXPLORACIÓN VOLUMÉTRICA</p>
-          <h2 class="section-title" id="stage-02-title">Maquetas de Estudio y Evolución Formal</h2>
+          <p class="eyebrow">ETAPA 02 // DESARROLLO POR ÁMBITOS (LÁMINAS 05 – 13)</p>
+          <h2 class="section-title" id="stage-02-salas-title">Vestíbulo y Salas Temáticas (USA / México)</h2>
         </div>
         <p class="section-desc">
-          Comparativa directa entre la primera maqueta de trabajo en cartón y la resolución final, junto con la secuencia horizontal de iteraciones estructurales y volumétricas.
+          Evolución de las propuestas individuales hacia el vestíbulo definitivo, seguida de las intenciones espaciales y las iteraciones de diseño para la Sala 1 (USA) y la Sala 2 (México).
         </p>
       </div>
 
-      <!-- Comparador Interactivo Antes / Después -->
-      <div class="compare-wrapper">
+      <div class="analysis-grid">
+        <!-- 05 (1) -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 05A — Propuesta de Vestíbulo 01 (Dante Ramos Aguilar)">
+          <div class="media-frame">
+            <span class="process-step-badge">05A · VESTÍBULO</span>
+            <img
+              src="assets/propuestadevestibulo(1)(5).webp"
+              alt="Lámina 05A: primera propuesta de vestíbulo con planta reticular, cortes A-A', B-B', C-C', D-D' y perspectivas"
+              data-placeholder-label="assets/propuestadevestibulo(1)(5).webp"
+              data-placeholder-hint="Lámina 05A: Propuesta de vestíbulo 1.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 05A · DANTE RAMOS</span>
+            <h3 class="analysis-title">Propuesta de Vestíbulo (1)</h3>
+            <p class="analysis-note">
+              Planteamiento inicial de umbral mediante retícula modulada, cuatro cortes longitudinales/transversales (A–D) y croquis de aproximación en perspectiva.
+            </p>
+          </div>
+        </article>
+
+        <!-- 05 (2) -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 05B — Propuesta de Vestíbulo 02 (Ángel Uriel Vargas Rivera)">
+          <div class="media-frame">
+            <span class="process-step-badge">05B · VESTÍBULO</span>
+            <img
+              src="assets/propuestadevestibulo(2)(5).webp"
+              alt="Lámina 05B: segunda propuesta de vestíbulo con planta de niveles NPT, Fachada Sur y Corte A-A'"
+              data-placeholder-label="assets/propuestadevestibulo(2)(5).webp"
+              data-placeholder-hint="Lámina 05B: Propuesta de vestíbulo 2.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 05B · ÁNGEL URIEL VARGAS</span>
+            <h3 class="analysis-title">Propuesta de Vestíbulo (2)</h3>
+            <p class="analysis-note">
+              Ingreso multidireccional desde Rectoría, Estadio y Jardín del Edén; estudio de Fachada Sur, Corte A-A', vanos hacia Biblioteca y juego de sombras con elementos lineales.
+            </p>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 07 — Vestíbulo Final (Síntesis y Acuerdo)">
+          <div class="media-frame">
+            <span class="process-step-badge">07 · SÍNTESIS</span>
+            <img
+              src="assets/vestibulofinal(7).webp"
+              alt="Lámina 07: vestíbulo final integrando las propuestas de Ángel y Dante con cortes en X e Y y axonométrico"
+              data-placeholder-label="assets/vestibulofinal(7).webp"
+              data-placeholder-hint="Lámina 07: Vestíbulo final.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 07 · ACUERDO DE EQUIPO</span>
+            <h3 class="analysis-title">Vestíbulo Final</h3>
+            <p class="analysis-note">
+              Síntesis crítica de ambas propuestas anteriores para definir el vestíbulo definitivo: niveles de piso (1ro, 2do y 3er nivel), cubierta, cortes en X / Y y vista axonométrica.
+            </p>
+          </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 08 — Intenciones de Diseño: Sala 1 USA">
+          <div class="media-frame">
+            <span class="process-step-badge">08 · CONCEPTO USA</span>
+            <img
+              src="assets/intensiondediseñosala1USA(8).webp"
+              alt="Lámina 08: intenciones de diseño para Sala 1 USA basadas en rigidez, trazo en zig-zag y sorpresa"
+              data-placeholder-label="assets/intensiondediseñosala1USA(8).webp"
+              data-placeholder-hint="Lámina 08: Intenciones Sala 1 USA.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 08 · SALA 1 USA</span>
+            <h3 class="analysis-title">Intenciones de Diseño · Sala USA</h3>
+            <p class="analysis-note">
+              Conceptos rectores: precisión, rigidez y recorrido en zig-zag sorpresivo en tres momentos (Revolución social, Transición experimental y Mueble = Arquitectura).
+            </p>
+          </div>
+        </article>
+
+        <!-- 09 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 09 — Intenciones de Diseño: Sala 2 México">
+          <div class="media-frame">
+            <span class="process-step-badge">09 · CONCEPTO MEX</span>
+            <img
+              src="assets/intensiondediseñosala2MEX(9).webp"
+              alt="Lámina 09: intenciones de diseño para Sala 2 México basadas en fluidez, calidez y secuencia terminal"
+              data-placeholder-label="assets/intensiondediseñosala2MEX(9).webp"
+              data-placeholder-hint="Lámina 09: Intenciones Sala 2 México.">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 09 · SALA 2 MÉXICO</span>
+            <h3 class="analysis-title">Intenciones de Diseño · Sala México</h3>
+            <p class="analysis-note">
+              De lo conocido a descubrir: fluidez, calidez y cercanía en tres etapas curatoriales (Sillas de uso cotidiano, Artesanías en recorrido cerrado y Experimentos a distancia).
+            </p>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 10 — Propuesta Sala 1 USA (1) · Dante Ramos Aguilar">
+          <div class="media-frame">
+            <span class="process-step-badge">10 · SALA USA 1</span>
+            <img
+              src="assets/propuestasala1USA(1)(10).webp"
+              alt="Lámina 10: primera propuesta para Sala 1 USA con zonificación de niveles por color, cortes A-A' y B-B'"
+              data-placeholder-label="assets/propuestasala1USA(1)(10).webp"
+              data-placeholder-hint="Lámina 10: Propuesta Sala 1 USA (1).">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 10 · DANTE RAMOS</span>
+            <h3 class="analysis-title">Propuesta Sala 1 USA (1)</h3>
+            <p class="analysis-note">
+              Primera espacialización de la Sala USA: código cromático de 1ro a 3er nivel, ubicación de muros, cubiertas y bases, acompañada de cortes A-A', B-B' y perspectiva aérea.
+            </p>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 11 — Propuesta Sala 1 USA (2) · Comparativa y Foco Central">
+          <div class="media-frame">
+            <span class="process-step-badge">11 · SALA USA 2</span>
+            <img
+              src="assets/propuestasala1USA(2)(11).webp"
+              alt="Lámina 11: segunda propuesta para Sala 1 USA comparando variantes 1 y 2, bloqueo visual y plataformas"
+              data-placeholder-label="assets/propuestasala1USA(2)(11).webp"
+              data-placeholder-hint="Lámina 11: Propuesta Sala 1 USA (2).">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 11 · EVOLUCIÓN USA</span>
+            <h3 class="analysis-title">Propuesta Sala 1 USA (2)</h3>
+            <p class="analysis-note">
+              Contraste entre dos esquemas de recorrido (secuencia opcional vs. secuencia sorpresiva), bloqueos visuales, foco de atención central, jerarquía en plataformas y corte A-A'.
+            </p>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 12 — Propuesta Sala 2 México (1) · Dante Ramos Aguilar">
+          <div class="media-frame">
+            <span class="process-step-badge">12 · SALA MEX 1</span>
+            <img
+              src="assets/propuestasala2MEX(1)(12).webp"
+              alt="Lámina 12: primera propuesta para Sala 2 México con retícula en 5 niveles, alzado y perspectiva"
+              data-placeholder-label="assets/propuestasala2MEX(1)(12).webp"
+              data-placeholder-hint="Lámina 12: Propuesta Sala 2 México (1).">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 12 · DANTE RAMOS</span>
+            <h3 class="analysis-title">Propuesta Sala 2 México (1)</h3>
+            <p class="analysis-note">
+              Exploración modular en cinco niveles de plataforma, delimitación por muros y elementos lineales, lectura en alzado longitudinal y croquis interior fugado.
+            </p>
+          </div>
+        </article>
+
+        <!-- 13 -->
+        <article class="analysis-card" data-lightbox data-lightbox-title="LÁMINA 13 — Propuesta Sala 2 México (2) · Recorrido Fluido">
+          <div class="media-frame">
+            <span class="process-step-badge">13 · SALA MEX 2</span>
+            <img
+              src="assets/propuestasala2MEX(2)(13).webp"
+              alt="Lámina 13: segunda propuesta para Sala 2 México con corte A-A', recorrido fluido y secuencia terminal"
+              data-placeholder-label="assets/propuestasala2MEX(2)(13).webp"
+              data-placeholder-hint="Lámina 13: Propuesta Sala 2 México (2).">
+          </div>
+          <div class="analysis-body">
+            <span class="eyebrow">LÁMINA 13 · EVOLUCIÓN MÉXICO</span>
+            <h3 class="analysis-title">Propuesta Sala 2 México (2)</h3>
+            <p class="analysis-note">
+              Definición del recorrido libre y fluido alrededor de las piezas cotidianas, cierre de circulación en artesanías y remate en secuencia terminal con apreciación a distancia.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ETAPA 03 · INTEGRACIÓN GENERAL Y PLANOS PRELIMINARES (14 – 17) -->
+    <section class="section-shell process-stage" data-stage="laminas" aria-labelledby="stage-03-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">ETAPA 03 // INTEGRACIÓN DE CONJUNTO (LÁMINAS 14 – 17)</p>
+          <h2 class="section-title" id="stage-03-title">Borradores y Planos Preliminares</h2>
+        </div>
+        <p class="section-desc">
+          Unificación del vestíbulo y ambas salas en una sola planta continua sobre la retícula del sitio, calibrando alturas, cubiertas y la codificación exacta de las 19 piezas antes del dibujo ejecutivo final.
+        </p>
+      </div>
+
+      <div class="sheets-grid">
+        <!-- 14 -->
+        <article class="sheet-card" data-lightbox data-lightbox-title="LÁMINA 14 — Borrador de la Exposición y Transición entre Salas">
+          <div class="media-frame">
+            <span class="process-step-badge">14 · BORRADOR</span>
+            <img
+              src="assets/BORRADORDEDISTRIBUCIONYESPACIODETRANSICIONESTRESALAS(14).webp"
+              alt="Lámina 14: borrador completo de la exposición integrando vestíbulo, transiciones y las dos salas sobre la retícula"
+              data-placeholder-label="assets/BORRADORDEDISTRIBUCIONYESPACIODETRANSICIONESTRESALAS(14).webp"
+              data-placeholder-hint="Lámina 14: Borrador de la exposición.">
+          </div>
+          <div class="sheet-meta">
+            <div>
+              <span class="eyebrow">LÁMINA 14 · TRANSICIÓN ENTRE SALAS</span>
+              <h3 class="analysis-title">Borrador de la Exposición</h3>
+              <p class="analysis-note">Primer trazo unificado del pabellón completo sobre la retícula modulada, ajustando umbrales y cotas de transición entre salas.</p>
+            </div>
+            <span class="btn-inspect">AMPLIAR ↗</span>
+          </div>
+        </article>
+
+        <!-- 15 -->
+        <article class="sheet-card" data-lightbox data-lightbox-title="LÁMINA 15 — Distribución Preliminar de Salas">
+          <div class="media-frame">
+            <span class="process-step-badge">15 · DISTRIBUCIÓN</span>
+            <img
+              src="assets/DISTRIBUCIONPRELIMINAR(15).webp"
+              alt="Lámina 15: distribución preliminar de salas con alturas de niveles, bases de 50 a 120 cm y flujos"
+              data-placeholder-label="assets/DISTRIBUCIONPRELIMINAR(15).webp"
+              data-placeholder-hint="Lámina 15: Distribución preliminar.">
+          </div>
+          <div class="sheet-meta">
+            <div>
+              <span class="eyebrow">LÁMINA 15 · NIVELES Y BASES</span>
+              <h3 class="analysis-title">Distribución Preliminar de Salas</h3>
+              <p class="analysis-note">Asignación de 2do y 3er nivel, alturas de basamentos expositivos (50, 60, 75 y 120 cm), muros de 3 m, cubiertas y rutas de recorrido.</p>
+            </div>
+            <span class="btn-inspect">AMPLIAR ↗</span>
+          </div>
+        </article>
+
+        <!-- 16 -->
+        <article class="sheet-card" data-lightbox data-lightbox-title="LÁMINA 16 — Plano Preliminar 1">
+          <div class="media-frame">
+            <span class="process-step-badge">16 · PRELIMINAR 1</span>
+            <img
+              src="assets/PLANOPRELIMINAR1(16).webp"
+              alt="Lámina 16: plano preliminar 1 con depuración cromática de niveles, muros y envolventes"
+              data-placeholder-label="assets/PLANOPRELIMINAR1(16).webp"
+              data-placeholder-hint="Lámina 16: Plano preliminar 1.">
+          </div>
+          <div class="sheet-meta">
+            <div>
+              <span class="eyebrow">LÁMINA 16 · SÍNTESIS ESPACIAL</span>
+              <h3 class="analysis-title">Plano Preliminar 1</h3>
+              <p class="analysis-note">Depuración geométrica del partido completo: consolidación de desniveles, paramentos verticales y secuencias de iluminación.</p>
+            </div>
+            <span class="btn-inspect">AMPLIAR ↗</span>
+          </div>
+        </article>
+
+        <!-- 17 -->
+        <article class="sheet-card" data-lightbox data-lightbox-title="LÁMINA 17 — Plano Preliminar 2 (Codificación de las 19 Sillas)">
+          <div class="media-frame">
+            <span class="process-step-badge">17 · PRELIMINAR 2</span>
+            <img
+              src="assets/PLANOPRELIMINAR2(17).webp"
+              alt="Lámina 17: plano preliminar 2 con la lista numerada de 19 sillas y su ubicación definitiva en planta"
+              data-placeholder-label="assets/PLANOPRELIMINAR2(17).webp"
+              data-placeholder-hint="Lámina 17: Plano preliminar 2.">
+          </div>
+          <div class="sheet-meta">
+            <div>
+              <span class="eyebrow">LÁMINA 17 · PREVIO A PLANTA FINAL</span>
+              <h3 class="analysis-title">Plano Preliminar 2 (19 Piezas)</h3>
+              <p class="analysis-note">Última versión previa a la entrega ejecutiva, con la relación numerada de las 19 sillas curadas (Escolar, Acapulco, Atolini, Marshmallow, Taliesin, Lounge Chair, etc.).</p>
+            </div>
+            <span class="btn-inspect">AMPLIAR ↗</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ETAPA 04 · MAQUETAS DE TRABAJO (RECOPILATORIO FOTOGRÁFICO) -->
+    <section class="section-shell process-stage" data-stage="maquetas" aria-labelledby="stage-02-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">ETAPA 04 // EXPLORACIÓN VOLUMÉTRICA EN CARTÓN</p>
+          <h2 class="section-title" id="stage-02-title">Maquetas de Trabajo (Recopilatorio)</h2>
+        </div>
+        <p class="section-desc">
+          Archivo fotográfico de las pruebas volumétricas y maquetas de estudio elaboradas en taller durante el proceso de diseño (registro no cronológico). Haz clic en cualquier fotografía para ampliarla.
+        </p>
+      </div>
+
+      <!-- Recopilatorio Masonry Editorial (respeta proporciones horizontales y verticales sin recortes) -->
+      <div class="models-masonry" aria-label="Recopilatorio de fotografías de maquetas de trabajo">
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Ensamble inicial sobre retícula y apoyos de silicón">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG_20261118_105653304_MP_AE.jpg"
+              alt="Pruebas iniciales de niveles en cartón corrugado sobre retícula y apoyos cilíndricos"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">ESTUDIO DE DESPLANTE</span>
+            <p class="analysis-note">Primeras plataformas de cartón corrugado sobre retícula base y apoyos cilíndricos.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Pruebas rápidas de cubierta y muros">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG_20261120_044051650_HDR_AE.jpg"
+              alt="Ensamble modular de maqueta de estudio con cinta sobre tapete de corte"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">ENSAMBLE EN TALLER</span>
+            <p class="analysis-note">Fijación temporal de cubiertas y paramentos sobre módulo reticular.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Estudio de cubiertas elevadas">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG_20261120_105919104_MP_AE.jpg"
+              alt="Estudio de cubiertas elevadas sobre columnas de silicón fijadas con cinta azul"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">CUBIERTAS Y COLUMNAS</span>
+            <p class="analysis-note">Exploración de techumbres ligeras y vacíos escalonados sobre soportes puntuales.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Vista rasante de desniveles y circulaciones">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG_20261125_103448015_MP_AE.jpg"
+              alt="Vista rasante de desniveles escalonados, muros divisorios y bloques de referencia"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">LECTURA DE DESNIVELES</span>
+            <p class="analysis-note">Contraste entre plataformas escalonadas, muros ciegos y pasos entre salas.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Perspectiva de conjunto modular">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG_20261125_103455083_MP_AE.jpg"
+              alt="Perspectiva elevada de la maqueta modular explorando secuencias de muros y vanos"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">CONJUNTO MODULAR</span>
+            <p class="analysis-note">Articulación de salas, vanos en muro y bloques de referencia para mobiliario.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Galería longitudinal y cubiertas inclinadas">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261126-WA0065.jpg"
+              alt="Modelo de trabajo longitudinal con retícula marcada y cubiertas sobre columnas"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">GALERÍA LONGITUDINAL</span>
+            <p class="analysis-note">Prueba de ritmo murario, transición cubierta y continuidad de piso en galería.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Vista cenital completa en cartón">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261129-WA0023.jpg"
+              alt="Vista cenital completa del conjunto mostrando lucernarios en cubiertas y circulación"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">PLANTA EN MAQUETA</span>
+            <p class="analysis-note">Vista aérea de la retícula completa, patios, lucernarios y secuencia de accesos.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Toma peatonal en salón de taller">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261203-WA0005.jpg"
+              alt="Toma a nivel peatonal evaluando proporciones de cubiertas y alturas de muros"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">ESCALA PEATONAL</span>
+            <p class="analysis-note">Revisión de alturas libres y perspectiva interior desde la mesa de taller.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Emplazamiento de piezas sobre basamentos">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0007.jpg"
+              alt="Maqueta sobre retícula de sitio con bloques blancos simulando las piezas curadas"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">BASAMENTOS Y PIEZAS</span>
+            <p class="analysis-note">Ubicación preliminar de sillas en basamentos escalonados junto al marco de sitio.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Detalle de cubierta con lucernario">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0008.jpg"
+              alt="Acercamiento a la cubierta con lucernario cuadrado sobre soportes cilíndricos"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">LUCERNARIO CENITAL</span>
+            <p class="analysis-note">Detalle de abertura en cubierta para dirigir el haz de luz hacia el recinto.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Distribución de objetos por altura">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0009.jpg"
+              alt="Detalle de piezas blancas y azules sobre basamentos de distinta altura entre muros"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">JERARQUÍA EXPOSITIVA</span>
+            <p class="analysis-note">Contraste de alturas en pedestales para definir cercanía o apreciación a distancia.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Vista lateral desde el desplante exterior">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0011.jpg"
+              alt="Vista lateral a escala humana desde el desplante exterior hacia el umbral cubierto"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">UMBRAL EXTERIOR</span>
+            <p class="analysis-note">Aproximación al conjunto desde la retícula calada del contexto de Ciudad Universitaria.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Encuadre general sobre retícula de sitio">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0012.jpg"
+              alt="Encuadre general sobre la retícula de emplazamiento mostrando niveles y cubiertas"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">CONTEXTO Y VOLUMEN</span>
+            <p class="analysis-note">Lectura global del pabellón asentado sobre la trama calada del sitio de estudio.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Perspectiva interior longitudinal">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0016.jpg"
+              alt="Perspectiva interior longitudinal a ras de piso evaluando profundidad visual"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">EJE INTERIOR</span>
+            <p class="analysis-note">Fuga longitudinal a nivel de piso para comprobar remates visuales y ritmo espacial.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Prueba de basamentos en planta">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0020.jpg"
+              alt="Prueba en planta de modulación y apilamiento de basamentos sobre la retícula"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">MODULACIÓN DE BASES</span>
+            <p class="analysis-note">Ensayo en retícula pura de la densidad y separación entre bases expositivas.</p>
+          </div>
+        </article>
+
+        <article class="model-photo-card" data-lightbox data-lightbox-title="MAQUETA DE TRABAJO — Serie de basamentos escalonados">
+          <div class="media-frame">
+            <img
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0021.jpg"
+              alt="Vista en perspectiva de la serie de basamentos escalonados de cartón"
+              loading="lazy">
+          </div>
+          <div class="model-photo-caption">
+            <span class="eyebrow">VARIACIÓN DE ALTURAS</span>
+            <p class="analysis-note">Calibración física de alturas mediante apilamiento modular de cartón corrugado.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Comparador Interactivo Antes / Después (listo para la sesión final) -->
+      <div class="compare-wrapper" style="margin-top: clamp(3rem, 6vw, 4.5rem); margin-bottom: 0;">
         <div class="compare-header">
           <span class="eyebrow">COMPARADOR INTERACTIVO · ARRASTRA EL DESLIZADOR HORIZONTAL</span>
-          <span class="eyebrow">01 / MAQUETA DE ESTUDIO EN CARTÓN VS. 02 / MAQUETA FINAL</span>
+          <span class="eyebrow">01 / MAQUETA DE TRABAJO VS. 02 / MAQUETA FINAL (PENDIENTE DE SESIÓN)</span>
         </div>
 
         <div
@@ -588,156 +1120,30 @@
           aria-valuemin="0"
           aria-valuemax="100"
           aria-valuenow="50">
-          <!-- Capa Después (Maqueta Final) -->
+          <!-- Capa Después (Maqueta Final — pendiente de sesión fotográfica) -->
           <div class="compare-layer compare-layer--after media-frame">
-            <!-- REEMPLAZAR IMAGEN DESPUÉS: assets/proceso-despues.jpg -->
             <img
               src="assets/proceso-despues.jpg"
               alt="Maqueta física final terminada desde el mismo ángulo de comparación"
               data-placeholder-label="assets/proceso-despues.jpg"
-              data-placeholder-hint="Maqueta final (mismo encuadre que proceso-antes.jpg).">
+              data-placeholder-hint="Pendiente: fotografía de la maqueta final cuando subas la sesión.">
           </div>
 
-          <!-- Capa Antes (Primera Maqueta de Estudio en Cartón) -->
+          <!-- Capa Antes (Maqueta de Estudio en Cartón) -->
           <div class="compare-layer compare-layer--before media-frame" id="compare-before">
-            <!-- REEMPLAZAR IMAGEN ANTES: assets/proceso-antes.jpg -->
             <img
-              src="assets/proceso-antes.jpg"
-              alt="Primera maqueta de estudio en cartón durante el proceso inicial"
-              data-placeholder-label="assets/proceso-antes.jpg"
-              data-placeholder-hint="Primera maqueta de estudio en cartón (mismo encuadre que proceso-despues.jpg).">
+              src="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0012.jpg"
+              alt="Maqueta de estudio en cartón durante el proceso de diseño"
+              data-placeholder-label="assets/MAQUETAS DE TRABAJO/IMG-20261206-WA0012.jpg"
+              data-placeholder-hint="Maqueta de trabajo en cartón.">
           </div>
 
-          <span class="compare-badge compare-badge--left">ANTES · MAQUETA DE ESTUDIO</span>
+          <span class="compare-badge compare-badge--left">ANTES · MAQUETA DE TRABAJO</span>
           <span class="compare-badge compare-badge--right">DESPUÉS · MAQUETA FINAL</span>
 
           <div class="compare-divider" id="compare-divider" aria-hidden="true"></div>
           <div class="compare-handle" id="compare-handle" aria-hidden="true">⇄</div>
         </div>
-      </div>
-
-      <!-- Carrusel Horizontal de Proceso -->
-      <div>
-        <div class="carousel-header">
-          <span class="eyebrow">ITERACIONES INTERMEDIAS DE VOLUMEN Y ESTRUCTURA (DESLIZA O HAZ CLIC PARA AMPLIAR)</span>
-          <div class="carousel-controls">
-            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Iteración anterior">← ANTERIOR</button>
-            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Siguiente iteración">SIGUIENTE →</button>
-          </div>
-        </div>
-
-        <div class="process-carousel" id="process-carousel">
-          <article class="carousel-card" data-lightbox data-lightbox-title="ITERACIÓN 01 — Primeros volúmenes de masa en cartón gris">
-            <div class="media-frame">
-              <!-- REEMPLAZAR ITERACIÓN 01: assets/proceso-iter-01.jpg -->
-              <img
-                src="assets/proceso-iter-01.jpg"
-                alt="Iteración volumétrica 01 en cartón gris"
-                data-placeholder-label="assets/proceso-iter-01.jpg"
-                data-placeholder-hint="Iteración volumétrica 01.">
-            </div>
-            <div class="carousel-card-body">
-              <span class="eyebrow">ITERACIÓN 01 · MASA INICIAL</span>
-              <p class="analysis-note">Primer acercamiento volumétrico para probar proporciones de desplante y relación con el sitio.</p>
-            </div>
-          </article>
-
-          <article class="carousel-card" data-lightbox data-lightbox-title="ITERACIÓN 02 — Sustracción y patios interiores">
-            <div class="media-frame">
-              <!-- REEMPLAZAR ITERACIÓN 02: assets/proceso-iter-02.jpg -->
-              <img
-                src="assets/proceso-iter-02.jpg"
-                alt="Iteración 02 explorando sustracciones y vacíos interiores"
-                data-placeholder-label="assets/proceso-iter-02.jpg"
-                data-placeholder-hint="Iteración volumétrica 02.">
-            </div>
-            <div class="carousel-card-body">
-              <span class="eyebrow">ITERACIÓN 02 · VACÍOS</span>
-              <p class="analysis-note">Sustracción de masa para generar entradas de aire, patios intermedios y visuales cruzadas.</p>
-            </div>
-          </article>
-
-          <article class="carousel-card" data-lightbox data-lightbox-title="ITERACIÓN 03 — Sistema de cubiertas y modulaciones">
-            <div class="media-frame">
-              <!-- REEMPLAZAR ITERACIÓN 03: assets/proceso-iter-03.jpg -->
-              <img
-                src="assets/proceso-iter-03.jpg"
-                alt="Iteración 03 probando inclinación y estructura de cubiertas"
-                data-placeholder-label="assets/proceso-iter-03.jpg"
-                data-placeholder-hint="Iteración estructural y cubiertas 03.">
-            </div>
-            <div class="carousel-card-body">
-              <span class="eyebrow">ITERACIÓN 03 · CUBIERTAS</span>
-              <p class="analysis-note">Ajuste de peraltes estructurales y lucernarios para calibrar la entrada de luz cenital.</p>
-            </div>
-          </article>
-
-          <article class="carousel-card" data-lightbox data-lightbox-title="ITERACIÓN 04 — Pruebas de escala interior y mobiliario">
-            <div class="media-frame">
-              <!-- REEMPLAZAR ITERACIÓN 04: assets/proceso-iter-04.jpg -->
-              <img
-                src="assets/proceso-iter-04.jpg"
-                alt="Iteración 04 con pruebas de escala interior y mobiliario"
-                data-placeholder-label="assets/proceso-iter-04.jpg"
-                data-placeholder-hint="Iteración de escala interior 04.">
-            </div>
-            <div class="carousel-card-body">
-              <span class="eyebrow">ITERACIÓN 04 · ESCALA INTERIOR</span>
-              <p class="analysis-note">Validación de alturas libres, mobiliario interior y textura final previa al modelo definitivo.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ETAPA 03 · SÍNTESIS GRÁFICA Y LÁMINAS COMPLETAS -->
-    <section class="section-shell process-stage" data-stage="laminas" aria-labelledby="stage-03-title">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">ETAPA 03 // SÍNTESIS GRÁFICA</p>
-          <h2 class="section-title" id="stage-03-title">Láminas Completas de Entrega</h2>
-        </div>
-        <p class="section-desc">
-          Composición integral de las láminas de taller que reúnen memoria descriptiva, diagramas, planimetría y vistas de conjunto. Haz clic sobre cada lámina para inspeccionarla en zoom.
-        </p>
-      </div>
-
-      <div class="sheets-grid">
-        <article class="sheet-card" data-lightbox data-lightbox-title="LÁMINA 01 — Síntesis Conceptual y Emplazamiento">
-          <div class="media-frame">
-            <!-- REEMPLAZAR LÁMINA COMPLETA 01: assets/lamina-01.jpg -->
-            <img
-              src="assets/lamina-01.jpg"
-              alt="Lámina completa de entrega 01 con síntesis conceptual y emplazamiento"
-              data-placeholder-label="assets/lamina-01.jpg"
-              data-placeholder-hint="Lámina completa de entrega 01 en alta resolución.">
-          </div>
-          <div class="sheet-meta">
-            <div>
-              <span class="eyebrow">LÁMINA DE TALLER 01</span>
-              <h3 class="analysis-title">Síntesis Conceptual y Urbano-Arquitectónica</h3>
-            </div>
-            <span class="btn-inspect">AMPLIAR ↗</span>
-          </div>
-        </article>
-
-        <article class="sheet-card" data-lightbox data-lightbox-title="LÁMINA 02 — Desarrollo Arquitectónico y Constructivo">
-          <div class="media-frame">
-            <!-- REEMPLAZAR LÁMINA COMPLETA 02: assets/lamina-02.jpg -->
-            <img
-              src="assets/lamina-02.jpg"
-              alt="Lámina completa de entrega 02 con desarrollo arquitectónico y detalles"
-              data-placeholder-label="assets/lamina-02.jpg"
-              data-placeholder-hint="Lámina completa de entrega 02 en alta resolución.">
-          </div>
-          <div class="sheet-meta">
-            <div>
-              <span class="eyebrow">LÁMINA DE TALLER 02</span>
-              <h3 class="analysis-title">Desarrollo Espacial, Estructura y Detalle</h3>
-            </div>
-            <span class="btn-inspect">AMPLIAR ↗</span>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -769,6 +1175,10 @@
         <div class="tb-cell tb-span-2">
           <span class="tb-label">AÑO / CICLO</span>
           <span class="tb-value">2026</span>
+        </div>
+        <div class="tb-cell tb-span-12">
+          <span class="tb-label">AUTORÍA</span>
+          <span class="tb-value">Ángel Uriel Vargas Rivera · Dante Ramos Aguilar</span>
         </div>
       </div>
     </footer>

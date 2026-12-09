@@ -443,40 +443,40 @@
      ------------------------------------------------------------------------ */
   const PLANIMETRY_DATA = {
     planta: {
-      src: 'assets/plano-planta.jpg',
-      alt: 'Planta arquitectónica del proyecto con ejes, cotas y mobiliario interior',
-      code: 'LÁMINA PL-01 · ESC. 1:50',
-      title: '01. Planta Arquitectónica',
-      caption: 'Distribución general, articulación de niveles, ejes estructurales y disposición de las 19 piezas de mobiliario.',
-      placeholderLabel: 'assets/plano-planta.jpg',
+      src: 'assets/PLANTAFINAL.webp',
+      alt: 'Planta final del Pabellón de Estar y Contemplación con niveles NPT, cortes y las 19 piezas curadas',
+      code: 'LÁMINA PL-01 · PLANTA FINAL · ESC. 1:50',
+      title: '01. Planta Final',
+      caption: 'Planta arquitectónica definitiva (Esc. 1:50): niveles NPT, proyecciones de cubiertas, ejes de corte A-A\' / B-B\' y emplazamiento de las 19 sillas.',
+      placeholderLabel: 'assets/PLANTAFINAL.webp',
       placeholderHint: 'Planta arquitectónica ejecutiva (formato horizontal recomendado).'
     },
     cortes: {
-      src: 'assets/plano-cortes.jpg',
-      alt: 'Cortes arquitectónicos longitudinal y transversal mostrando cubiertas y niveles',
-      code: 'LÁMINA CT-02 · ESC. 1:50',
-      title: '02. Cortes Arquitectónicos',
-      caption: 'Secciones longitudinal y transversal: relación de alturas interiores, espesores de cubierta y entrada de luz cenital.',
-      placeholderLabel: 'assets/plano-cortes.jpg',
+      src: 'assets/fachadasycortestransversalesfinales.webp',
+      alt: 'Fachadas Oriente y Poniente y Corte Transversal A-A\' del Pabellón de Estar y Contemplación',
+      code: 'LÁMINA FC-1-2 · CORTES Y FACHADAS TRANSVERSALES · ESC. 1:50',
+      title: '02. Fachadas y Cortes 1–2',
+      caption: 'Fachada Oriente, Fachada Poniente y Corte Transversal A-A\' (Esc. 1:50): cotas de alturas, desniveles interiores y relación con la vegetación de CU.',
+      placeholderLabel: 'assets/fachadasycortestransversalesfinales.webp',
       placeholderHint: 'Cortes longitudinales y transversales con niveles y cotas.'
     },
     alzados: {
-      src: 'assets/plano-alzados.jpg',
-      alt: 'Alzados y fachadas arquitectónicas con proporciones y materialidad',
-      code: 'LÁMINA AL-03 · ESC. 1:50',
-      title: '03. Alzados y Fachadas',
-      caption: 'Lectura de frentes exteriores, ritmo de vanos, proporciones volumétricas y diálogo con el nivel de desplante.',
-      placeholderLabel: 'assets/plano-alzados.jpg',
-      placeholderHint: 'Alzados principales y laterales del proyecto.'
+      src: 'assets/fachadasycorteslongitudinalesfinales.webp',
+      alt: 'Fachada Sur y Corte Longitudinal B-B\' del Pabellón de Estar y Contemplación',
+      code: 'LÁMINA FC-2-2 · CORTES Y FACHADAS LONGITUDINALES · ESC. 1:50',
+      title: '03. Fachadas y Cortes 2–2',
+      caption: 'Fachada Sur y Corte Longitudinal B-B\' (Esc. 1:50): secuencia continua de muros, vanos, cambios de nivel y alturas de cubiertas.',
+      placeholderLabel: 'assets/fachadasycorteslongitudinalesfinales.webp',
+      placeholderHint: 'Cortes y fachadas longitudinales finales.'
     },
     perspectivas: {
-      src: 'assets/plano-perspectivas.jpg',
-      alt: 'Perspectivas arquitectónicas y axonometría del conjunto',
-      code: 'LÁMINA PR-04 · AXONOMÉTRICO',
-      title: '04. Perspectivas Espaciales',
-      caption: 'Vistas axonométricas y perspectivas interiores que sintetizan la atmósfera espacial y la secuencia de recorridos.',
-      placeholderLabel: 'assets/plano-perspectivas.jpg',
-      placeholderHint: 'Perspectivas o axonometrías de conjunto.'
+      src: 'assets/apuntesperspectivosfinales.webp',
+      alt: 'Apuntes perspectivos finales mostrando transiciones espaciales, cubiertas e iluminación',
+      code: 'LÁMINA AP-04 · APUNTES PERSPECTIVOS',
+      title: '04. Apuntes Perspectivos',
+      caption: 'Cuatro vistas perspectivas comentadas: transición entre salas, cubiertas con intención lumínica, apreciación a distancia y flujos de estar.',
+      placeholderLabel: 'assets/apuntesperspectivosfinales.webp',
+      placeholderHint: 'Apuntes perspectivos finales del conjunto.'
     }
   };
 

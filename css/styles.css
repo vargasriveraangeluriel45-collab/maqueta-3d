@@ -811,6 +811,171 @@ model-viewer {
   color: var(--text-secondary);
 }
 
+/* Catálogo Interactivo de 19 Sillas (debajo del Explorador 3D) */
+.chair-catalog {
+  margin-top: 1.5rem;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-panel);
+}
+
+.chair-catalog-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+.chair-catalog-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 0.3rem;
+}
+
+.chair-catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.chair-room-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chair-filter-btn,
+.chair-step-btn {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.chair-filter-btn:hover,
+.chair-step-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.chair-filter-btn.is-active {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+  font-weight: 500;
+}
+
+.chair-step-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chair-step-readout {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  padding: 0 0.45rem;
+  min-width: 120px;
+  text-align: center;
+}
+
+.chair-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 1px;
+  background-color: var(--border-hairline);
+}
+
+.chair-btn {
+  background-color: var(--bg-panel);
+  padding: 0.85rem 1rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chair-btn:hover {
+  background-color: var(--bg-elevated);
+}
+
+.chair-btn.is-active {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.chair-btn.is-hidden {
+  display: none;
+}
+
+.chair-btn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.chair-btn-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.chair-btn-room {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.14rem 0.4rem;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+}
+
+.chair-btn-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.chair-btn-level {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.chair-btn.is-active .chair-btn-num,
+.chair-btn.is-active .chair-btn-title {
+  color: var(--bg-primary);
+}
+
+.chair-btn.is-active .chair-btn-room {
+  color: var(--bg-primary);
+  border-color: rgba(14, 14, 14, 0.35);
+}
+
+.chair-btn.is-active .chair-btn-level {
+  color: rgba(14, 14, 14, 0.72);
+}
+
 /* ==========================================================================
    VISTA 01 · C. VISOR DE PLANIMETRÍA TÉCNICA CON LUPA / LIGHTBOX
    ========================================================================== */
@@ -1260,20 +1425,39 @@ model-viewer {
 }
 
 .analysis-card .media-frame {
+  position: relative;
   aspect-ratio: 4 / 3;
   border: none;
   border-bottom: 1px solid var(--border-hairline);
+  background-color: #141414;
 }
 
 .analysis-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 0.45rem;
   transition: transform 0.6s var(--ease-editorial);
 }
 
 .analysis-card:hover img {
-  transform: scale(1.03);
+  transform: scale(1.02);
+}
+
+.process-step-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.55rem;
+  background-color: rgba(14, 14, 14, 0.88);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  pointer-events: none;
 }
 
 .analysis-body {
@@ -1482,6 +1666,67 @@ model-viewer {
   gap: 0.4rem;
 }
 
+/* Recopilatorio Fotográfico de Maquetas de Trabajo (Masonry Editorial) */
+.models-masonry {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .models-masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .models-masonry {
+    column-count: 3;
+  }
+}
+
+.model-photo-card {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-panel);
+  cursor: zoom-in;
+  transition: border-color 0.25s ease;
+}
+
+.model-photo-card:hover {
+  border-color: var(--border-strong);
+}
+
+.model-photo-card .media-frame {
+  position: relative;
+  border: none;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: #141414;
+  overflow: hidden;
+}
+
+.model-photo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.model-photo-card:hover img {
+  transform: scale(1.02);
+}
+
+.model-photo-caption {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.model-photo-caption .analysis-note {
+  font-size: 0.82rem;
+}
+
 /* Etapa 03: Láminas Completas */
 .sheets-grid {
   display: grid;
@@ -1502,20 +1747,23 @@ model-viewer {
 }
 
 .sheet-card .media-frame {
-  aspect-ratio: 16 / 10;
+  position: relative;
+  aspect-ratio: 4 / 3;
   border: none;
   border-bottom: 1px solid var(--border-hairline);
+  background-color: #141414;
 }
 
 .sheet-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 0.5rem;
   transition: transform 0.6s var(--ease-editorial);
 }
 
 .sheet-card:hover img {
-  transform: scale(1.02);
+  transform: scale(1.015);
 }
 
 .sheet-meta {
